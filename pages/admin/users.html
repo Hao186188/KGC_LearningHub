@@ -1,0 +1,33 @@
+<!-- pages/admin/users.html -->
+<section class="admin-page">
+    <div class="container">
+        <div class="admin-header">
+            <h1 class="section-title">👥 Quản lý người dùng</h1>
+            <div class="admin-actions-header">
+                <button class="btn btn-primary" onclick="addUser()">
+                    <i class="fas fa-plus"></i> Thêm người dùng
+                </button>
+            </div>
+        </div>
+        
+        <div class="admin-table-wrapper">
+            <table class="admin-table" id="users-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Họ tên</th>
+                        <th>MSSV</th>
+                        <th>Email</th>
+                        <th>Khoa</th>
+                        <th>Vai trò</th>
+                        <th>Điểm</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body">
+                    <!-- Users loaded by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

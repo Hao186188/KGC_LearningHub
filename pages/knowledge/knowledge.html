@@ -1,0 +1,46 @@
+<!-- pages/knowledge/knowledge.html -->
+<section class="knowledge-page">
+    <div class="container">
+        <div class="knowledge-header">
+            <div>
+                <h1 class="section-title">💡 Chia sẻ kiến thức</h1>
+                <p class="knowledge-subtitle">Chia sẻ kinh nghiệm học tập, thực tập và phát triển bản thân</p>
+            </div>
+            <button class="btn btn-primary" onclick="createArticle()">
+                <i class="fas fa-plus"></i> Viết bài
+            </button>
+        </div>
+        
+        <!-- Categories -->
+        <div class="knowledge-categories" id="knowledge-categories">
+            <button class="category-btn active" data-category="all">Tất cả</button>
+            <button class="category-btn" data-category="hoc-tap">Học tập</button>
+            <button class="category-btn" data-category="thuc-tap">Thực tập</button>
+            <button class="category-btn" data-category="phong-van">Phỏng vấn</button>
+            <button class="category-btn" data-category="lap-trinh">Lập trình</button>
+            <button class="category-btn" data-category="mang">Mạng máy tính</button>
+            <button class="category-btn" data-category="an-ninh">An ninh mạng</button>
+            <button class="category-btn" data-category="ai">AI</button>
+        </div>
+        
+        <!-- Search -->
+        <div class="knowledge-search">
+            <div class="searchbar">
+                <div class="searchbar-container">
+                    <i class="fas fa-search searchbar-icon"></i>
+                    <input type="text" class="searchbar-input" id="knowledge-search" placeholder="Tìm kiếm bài viết...">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Articles Grid -->
+        <div class="articles-grid" id="knowledge-articles">
+            <!-- Articles loaded by JS -->
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination" id="knowledge-pagination">
+            <!-- Pagination loaded by JS -->
+        </div>
+    </div>
+</section>

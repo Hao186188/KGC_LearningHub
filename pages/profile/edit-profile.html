@@ -1,0 +1,68 @@
+<!-- pages/profile/edit-profile.html -->
+<section class="edit-profile-page">
+    <div class="container">
+        <div class="edit-profile-container">
+            <div class="edit-profile-header">
+                <h1 class="section-title">✏️ Chỉnh sửa hồ sơ</h1>
+                <a href="/profile" data-route="/profile" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+            </div>
+            
+            <form id="edit-profile-form" class="edit-profile-form card">
+                <div class="form-group">
+                    <label class="form-label">Họ và tên</label>
+                    <input type="text" id="edit-fullname" class="form-control" placeholder="Nhập họ và tên">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="edit-email" class="form-control" placeholder="Nhập email" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">MSSV</label>
+                    <input type="text" id="edit-mssv" class="form-control" placeholder="MSSV" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Khoa</label>
+                    <select id="edit-department" class="form-control">
+                        <option value="">Chọn khoa</option>
+                        <option value="cntt">Công nghệ thông tin</option>
+                        <option value="dien">Điện - Điện tử</option>
+                        <option value="cokhi">Cơ khí</option>
+                        <option value="ketoan">Kế toán</option>
+                        <option value="qtkd">Quản trị kinh doanh</option>
+                        <option value="dulich">Du lịch</option>
+                        <option value="ngoaingu">Ngoại ngữ</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Ngành học</label>
+                    <input type="text" id="edit-major" class="form-control" placeholder="Nhập ngành học">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Mật khẩu mới (để trống nếu không đổi)</label>
+                    <input type="password" id="edit-password" class="form-control" placeholder="Nhập mật khẩu mới">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Xác nhận mật khẩu mới</label>
+                    <input type="password" id="edit-confirm-password" class="form-control" placeholder="Nhập lại mật khẩu mới">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Lưu thay đổi
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.router?.navigate('/profile')">
+                        <i class="fas fa-times"></i> Hủy
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

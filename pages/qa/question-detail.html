@@ -1,0 +1,53 @@
+<!-- pages/qa/question-detail.html -->
+<section class="question-detail-page">
+    <div class="container">
+        <div class="question-detail-container">
+            <div class="question-header">
+                <a href="/qa" data-route="/qa" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Quay lại hỏi đáp
+                </a>
+                <h1 id="question-title">Chi tiết câu hỏi</h1>
+            </div>
+            
+            <div class="question-main card">
+                <div class="question-votes">
+                    <button class="vote-btn" onclick="voteQuestion(1)">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <span class="vote-count" id="question-votes">0</span>
+                    <button class="vote-btn" onclick="voteQuestion(-1)">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="question-body">
+                    <div class="question-author">
+                        <span class="author-name" id="question-author">Tác giả</span>
+                        <span class="author-time" id="question-time">Thời gian</span>
+                        <span class="question-category" id="question-category">Danh mục</span>
+                    </div>
+                    <div class="question-content" id="question-content">
+                        Nội dung câu hỏi...
+                    </div>
+                    <div class="question-tags" id="question-tags">
+                        <!-- Tags -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answers-section">
+                <h3 id="answers-count">0 câu trả lời</h3>
+                <div class="answers-list" id="answers-list">
+                    <!-- Answers -->
+                </div>
+                
+                <div class="answer-form card">
+                    <h4>Viết câu trả lời</h4>
+                    <textarea class="form-control" id="answer-content" rows="4" placeholder="Nhập câu trả lời của bạn..."></textarea>
+                    <button class="btn btn-primary" onclick="submitAnswer()">
+                        <i class="fas fa-paper-plane"></i> Gửi câu trả lời
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

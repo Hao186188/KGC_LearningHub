@@ -1,0 +1,41 @@
+<!-- pages/qa/qa.html -->
+<section class="qa-page">
+    <div class="container">
+        <div class="qa-header">
+            <div>
+                <h1 class="section-title">❓ Hỏi đáp sinh viên</h1>
+                <p class="qa-subtitle">Đặt câu hỏi và nhận câu trả lời từ cộng đồng sinh viên KGC</p>
+            </div>
+            <button class="btn btn-primary" onclick="askQuestion()">
+                <i class="fas fa-question"></i> Đặt câu hỏi
+            </button>
+        </div>
+        
+        <!-- Filters -->
+        <div class="qa-filters">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="newest">Mới nhất</button>
+                <button class="filter-btn" data-filter="votes">Nhiều bình chọn</button>
+                <button class="filter-btn" data-filter="unanswered">Chưa trả lời</button>
+            </div>
+            <select class="form-control" id="qa-category-filter">
+                <option value="all">Tất cả danh mục</option>
+                <option value="hoc-tap">Học tập</option>
+                <option value="cong-nghe">Công nghệ</option>
+                <option value="nha-truong">Nhà trường</option>
+                <option value="thuc-tap">Thực tập</option>
+                <option value="viec-lam">Việc làm</option>
+            </select>
+        </div>
+        
+        <!-- Questions List -->
+        <div class="questions-list" id="qa-questions">
+            <!-- Questions loaded by JS -->
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination" id="qa-pagination">
+            <!-- Pagination loaded by JS -->
+        </div>
+    </div>
+</section>

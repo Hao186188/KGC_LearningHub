@@ -1,0 +1,98 @@
+<!-- pages/admin/reports.html -->
+<section class="admin-page">
+    <div class="container">
+        <div class="admin-header">
+            <h1 class="section-title">📊 Báo cáo thống kê</h1>
+            <p class="admin-subtitle">Tổng quan hoạt động của hệ thống</p>
+        </div>
+        
+        <div class="reports-grid">
+            <div class="report-card card">
+                <h3>Người dùng</h3>
+                <div class="report-stats">
+                    <div class="report-item">
+                        <span class="report-label">Tổng số</span>
+                        <span class="report-value" id="report-total-users">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Sinh viên</span>
+                        <span class="report-value" id="report-students">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Giảng viên</span>
+                        <span class="report-value" id="report-teachers">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Admin</span>
+                        <span class="report-value" id="report-admins">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-card card">
+                <h3>Tài liệu</h3>
+                <div class="report-stats">
+                    <div class="report-item">
+                        <span class="report-label">Tổng số</span>
+                        <span class="report-value" id="report-total-materials">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Đã duyệt</span>
+                        <span class="report-value" id="report-approved-materials">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Chờ duyệt</span>
+                        <span class="report-value" id="report-pending-materials">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Từ chối</span>
+                        <span class="report-value" id="report-rejected-materials">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-card card">
+                <h3>Bài viết</h3>
+                <div class="report-stats">
+                    <div class="report-item">
+                        <span class="report-label">Tổng số</span>
+                        <span class="report-value" id="report-total-articles">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Đã xuất bản</span>
+                        <span class="report-value" id="report-published-articles">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Nháp</span>
+                        <span class="report-value" id="report-draft-articles">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-card card">
+                <h3>Confession</h3>
+                <div class="report-stats">
+                    <div class="report-item">
+                        <span class="report-label">Tổng số</span>
+                        <span class="report-value" id="report-total-confessions">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Đã duyệt</span>
+                        <span class="report-value" id="report-approved-confessions">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">Chờ duyệt</span>
+                        <span class="report-value" id="report-pending-confessions">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="report-card card">
+            <h3>Hoạt động gần đây</h3>
+            <div class="report-activity" id="report-activity">
+                <!-- Activity loaded by JS -->
+            </div>
+        </div>
+    </div>
+</section>

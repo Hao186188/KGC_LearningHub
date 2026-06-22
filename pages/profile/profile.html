@@ -1,0 +1,66 @@
+<!-- pages/profile/profile.html -->
+<section class="profile-page">
+    <div class="container">
+        <div class="profile-container">
+            <!-- Profile Header -->
+            <div class="profile-header-card card">
+                <div class="profile-avatar">
+                    <img src="assets/images/avatars/default.png" alt="Avatar" id="profile-avatar">
+                    <button class="avatar-edit" onclick="changeAvatar()">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <h2 id="profile-name">Nguyễn Văn A</h2>
+                    <p class="profile-role" id="profile-role">Sinh viên - Công nghệ thông tin</p>
+                    <div class="profile-details">
+                        <span><i class="fas fa-id-card"></i> <span id="profile-mssv">CDK12345</span></span>
+                        <span><i class="fas fa-envelope"></i> <span id="profile-email">nguyenvana@kgc.edu.vn</span></span>
+                        <span><i class="fas fa-graduation-cap"></i> <span id="profile-major">Lập trình Web</span></span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline" onclick="editProfile()">
+                            <i class="fas fa-edit"></i> Chỉnh sửa
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-materials">0</span>
+                    <span class="stat-label">Tài liệu đã chia sẻ</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-articles">0</span>
+                    <span class="stat-label">Bài viết đã đăng</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-questions">0</span>
+                    <span class="stat-label">Câu hỏi đã đặt</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-points">0</span>
+                    <span class="stat-label">Điểm đóng góp</span>
+                </div>
+            </div>
+            
+            <!-- Badges -->
+            <div class="profile-badges card">
+                <h3>🏆 Huy hiệu đạt được</h3>
+                <div class="badges-grid" id="profile-badges">
+                    <!-- Badges loaded by JS -->
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="profile-activity card">
+                <h3>📝 Hoạt động gần đây</h3>
+                <div class="activity-list" id="profile-activity">
+                    <!-- Activity loaded by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

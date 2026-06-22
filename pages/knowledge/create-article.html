@@ -1,0 +1,50 @@
+<!-- pages/knowledge/create-article.html -->
+<section class="create-article-page">
+    <div class="container">
+        <div class="create-article-container">
+            <h1 class="section-title">✍️ Viết bài mới</h1>
+            
+            <form id="create-article-form" class="create-article-form">
+                <div class="form-group">
+                    <label class="form-label">Tiêu đề bài viết</label>
+                    <input type="text" id="article-title" class="form-control" placeholder="Nhập tiêu đề bài viết..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Danh mục</label>
+                    <select id="article-category" class="form-control" required>
+                        <option value="">Chọn danh mục</option>
+                        <option value="Học tập">Học tập</option>
+                        <option value="Thủ thuật học tập">Thủ thuật học tập</option>
+                        <option value="Kinh nghiệm thực tập">Kinh nghiệm thực tập</option>
+                        <option value="Kinh nghiệm phỏng vấn">Kinh nghiệm phỏng vấn</option>
+                        <option value="Lập trình">Lập trình</option>
+                        <option value="Mạng máy tính">Mạng máy tính</option>
+                        <option value="An ninh mạng">An ninh mạng</option>
+                        <option value="AI">AI</option>
+                        <option value="Khoa học">Khoa học</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Nội dung</label>
+                    <textarea id="article-content" class="form-control" rows="12" placeholder="Viết nội dung bài viết..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Tags (phân cách bằng dấu phẩy)</label>
+                    <input type="text" id="article-tags" class="form-control" placeholder="Ví dụ: Java, Lập trình, Học tập">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Đăng bài
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.router?.navigate('/knowledge')">
+                        <i class="fas fa-times"></i> Hủy
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

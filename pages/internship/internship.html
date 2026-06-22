@@ -1,0 +1,35 @@
+<!-- pages/internship/internship.html -->
+<section class="internship-page">
+    <div class="container">
+        <div class="internship-header">
+            <h1 class="section-title">💼 Việc làm & Thực tập</h1>
+            <p class="internship-subtitle">Cơ hội việc làm, thực tập và phát triển sự nghiệp cho sinh viên KGC</p>
+        </div>
+        
+        <div class="internship-filters">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">Tất cả</button>
+                <button class="filter-btn" data-filter="internship">Thực tập</button>
+                <button class="filter-btn" data-filter="parttime">Part-time</button>
+                <button class="filter-btn" data-filter="fulltime">Full-time</button>
+                <button class="filter-btn" data-filter="freelance">Freelance</button>
+            </div>
+            <select class="form-control" id="internship-category">
+                <option value="all">Tất cả ngành</option>
+                <option value="cntt">Công nghệ thông tin</option>
+                <option value="dien">Điện - Điện tử</option>
+                <option value="cokhi">Cơ khí</option>
+                <option value="ketoan">Kế toán</option>
+                <option value="qtkd">Quản trị kinh doanh</option>
+            </select>
+        </div>
+        
+        <div class="jobs-list" id="jobs-list">
+            <!-- Jobs loaded by JS -->
+        </div>
+        
+        <div class="pagination" id="internship-pagination">
+            <!-- Pagination loaded by JS -->
+        </div>
+    </div>
+</section>

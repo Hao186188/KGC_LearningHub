@@ -1,0 +1,52 @@
+<!-- components/navbar/navbar.html -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="/" data-route="/" class="navbar-logo">
+            <img src="assets/images/logo/logo.svg" alt="KGC LearningHub" onerror="this.src='assets/images/logo/logo.png'">
+            <span>KGC LearningHub</span>
+        </a>
+        
+        <ul class="navbar-menu">
+            <li><a href="/" data-route="/"><i class="fas fa-home"></i> Trang chủ</a></li>
+            <li><a href="/learning" data-route="/learning"><i class="fas fa-book"></i> Học tập</a></li>
+            <li><a href="/knowledge" data-route="/knowledge"><i class="fas fa-lightbulb"></i> Kiến thức</a></li>
+            <li><a href="/forum" data-route="/forum"><i class="fas fa-comments"></i> Diễn đàn</a></li>
+            <li><a href="/qa" data-route="/qa"><i class="fas fa-question-circle"></i> Hỏi đáp</a></li>
+            <li><a href="/confession" data-route="/confession"><i class="fas fa-heart"></i> Confession</a></li>
+            
+            <!-- Auth buttons -->
+            <li id="auth-buttons">
+                <a href="/login" data-route="/login" class="btn btn-outline">Đăng nhập</a>
+                <a href="/register" data-route="/register" class="btn btn-primary">Đăng ký</a>
+            </li>
+            
+            <!-- User menu (hidden by default) -->
+            <li id="user-menu" style="display: none;">
+                <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="user-name">User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/profile" data-route="/profile"><i class="fas fa-user"></i> Hồ sơ</a>
+                        <a href="/notifications" data-route="/notifications"><i class="fas fa-bell"></i> Thông báo</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    </div>
+                </div>
+            </li>
+            
+            <!-- Dark mode toggle -->
+            <li>
+                <button class="dark-mode-toggle" aria-label="Chuyển đổi chế độ tối">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>

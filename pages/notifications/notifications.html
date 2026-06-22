@@ -1,0 +1,26 @@
+<!-- pages/notifications/notifications.html -->
+<section class="notifications-page">
+    <div class="container">
+        <div class="notifications-header">
+            <h1 class="section-title">🔔 Thông báo</h1>
+            <div class="notifications-actions">
+                <button class="btn btn-outline" onclick="markAllRead()">
+                    <i class="fas fa-check-double"></i> Đánh dấu tất cả đã đọc
+                </button>
+                <button class="btn btn-danger" onclick="clearAllNotifications()">
+                    <i class="fas fa-trash"></i> Xóa tất cả
+                </button>
+            </div>
+        </div>
+        
+        <div class="notifications-filters">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="unread">Chưa đọc</button>
+            <button class="filter-btn" data-filter="read">Đã đọc</button>
+        </div>
+        
+        <div class="notifications-list" id="notifications-list">
+            <!-- Notifications loaded by JS -->
+        </div>
+    </div>
+</section>

@@ -1,0 +1,34 @@
+<!-- pages/forum/forum.html -->
+<section class="forum-page">
+    <div class="container">
+        <div class="forum-header">
+            <div>
+                <h1 class="section-title">💬 Diễn đàn sinh viên</h1>
+                <p class="forum-subtitle">Thảo luận, chia sẻ và kết nối với cộng đồng sinh viên KGC</p>
+            </div>
+            <button class="btn btn-primary" onclick="createTopic()">
+                <i class="fas fa-plus"></i> Tạo chủ đề mới
+            </button>
+        </div>
+        
+        <!-- Categories -->
+        <div class="forum-categories" id="forum-categories">
+            <button class="category-btn active" data-category="all">Tất cả</button>
+            <button class="category-btn" data-category="thao-luan">Thảo luận tự do</button>
+            <button class="category-btn" data-category="cong-nghe">Công nghệ</button>
+            <button class="category-btn" data-category="hoc-tap">Học tập</button>
+            <button class="category-btn" data-category="clb">Câu lạc bộ</button>
+            <button class="category-btn" data-category="doan-hoi">Đoàn hội</button>
+        </div>
+        
+        <!-- Topics List -->
+        <div class="topics-list" id="forum-topics">
+            <!-- Topics loaded by JS -->
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination" id="forum-pagination">
+            <!-- Pagination loaded by JS -->
+        </div>
+    </div>
+</section>

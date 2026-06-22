@@ -1,0 +1,45 @@
+<!-- pages/forum/topic-detail.html -->
+<section class="topic-detail-page">
+    <div class="container">
+        <div class="topic-detail-container">
+            <div class="topic-header">
+                <a href="/forum" data-route="/forum" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Quay lại diễn đàn
+                </a>
+                <h1 id="topic-title">Chi tiết chủ đề</h1>
+            </div>
+            
+            <div class="topic-main card">
+                <div class="topic-author">
+                    <img src="assets/images/avatars/default.png" alt="Avatar" class="avatar">
+                    <div>
+                        <span class="author-name" id="topic-author">Tác giả</span>
+                        <span class="author-time" id="topic-time">Thời gian</span>
+                    </div>
+                </div>
+                <div class="topic-content" id="topic-content">
+                    Nội dung chủ đề...
+                </div>
+                <div class="topic-meta">
+                    <span><i class="fas fa-eye"></i> <span id="topic-views">0</span> lượt xem</span>
+                    <span><i class="fas fa-reply"></i> <span id="topic-replies">0</span> phản hồi</span>
+                </div>
+            </div>
+            
+            <div class="replies-section">
+                <h3>Phản hồi</h3>
+                <div class="replies-list" id="replies-list">
+                    <!-- Replies -->
+                </div>
+                
+                <div class="reply-form card">
+                    <h4>Viết phản hồi</h4>
+                    <textarea class="form-control" id="reply-content" rows="4" placeholder="Nhập phản hồi của bạn..."></textarea>
+                    <button class="btn btn-primary" onclick="submitReply()">
+                        <i class="fas fa-paper-plane"></i> Gửi phản hồi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

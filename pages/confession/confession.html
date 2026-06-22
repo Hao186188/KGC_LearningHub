@@ -1,0 +1,33 @@
+<!-- pages/confession/confession.html -->
+<section class="confession-page">
+    <div class="container">
+        <div class="confession-header">
+            <div>
+                <h1 class="section-title">❤️ Confession</h1>
+                <p class="confession-subtitle">Góc tâm sự ẩn danh của sinh viên KGC</p>
+            </div>
+            <button class="btn btn-primary" onclick="createConfession()">
+                <i class="fas fa-pen"></i> Viết confession
+            </button>
+        </div>
+        
+        <!-- Categories -->
+        <div class="confession-categories" id="confession-categories">
+            <button class="category-btn active" data-category="all">Tất cả</button>
+            <button class="category-btn" data-category="hoc-tap">Học tập</button>
+            <button class="category-btn" data-category="tinh-cam">Tình cảm</button>
+            <button class="category-btn" data-category="tam-su">Tâm sự</button>
+            <button class="category-btn" data-category="goc-khuat">Góc khuất</button>
+        </div>
+        
+        <!-- Confessions Grid -->
+        <div class="confessions-grid" id="confession-list">
+            <!-- Confessions loaded by JS -->
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination" id="confession-pagination">
+            <!-- Pagination loaded by JS -->
+        </div>
+    </div>
+</section>

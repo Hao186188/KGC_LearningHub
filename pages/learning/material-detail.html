@@ -1,0 +1,92 @@
+<!-- pages/learning/material-detail.html -->
+<section class="material-detail-page">
+    <div class="container">
+        <div class="material-detail-container">
+            <div class="material-detail-header">
+                <a href="/learning" data-route="/learning" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+                <h1 id="material-title">Chi tiết tài liệu</h1>
+            </div>
+            
+            <div class="material-detail-content">
+                <div class="material-main card">
+                    <div class="material-info">
+                        <div class="material-type-badge">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>PDF</span>
+                        </div>
+                        <h2 id="detail-title">Tiêu đề tài liệu</h2>
+                        <div class="detail-meta">
+                            <span><i class="fas fa-user"></i> <span id="detail-author">Tác giả</span></span>
+                            <span><i class="fas fa-calendar"></i> <span id="detail-date">Ngày đăng</span></span>
+                            <span><i class="fas fa-download"></i> <span id="detail-downloads">0</span> lượt tải</span>
+                            <span><i class="fas fa-eye"></i> <span id="detail-views">0</span> lượt xem</span>
+                        </div>
+                        <div class="detail-rating">
+                            <div class="stars" id="detail-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span id="detail-rating-text">0.0 (0 đánh giá)</span>
+                        </div>
+                        <div class="detail-description">
+                            <h4>Mô tả</h4>
+                            <p id="detail-description-text">Nội dung mô tả tài liệu...</p>
+                        </div>
+                        <div class="detail-tags" id="detail-tags">
+                            <!-- Tags -->
+                        </div>
+                        <div class="detail-actions">
+                            <button class="btn btn-primary" onclick="downloadMaterialDetail()">
+                                <i class="fas fa-download"></i> Tải xuống
+                            </button>
+                            <button class="btn btn-outline" onclick="previewMaterialDetail()">
+                                <i class="fas fa-eye"></i> Xem trước
+                            </button>
+                            <button class="btn btn-outline" onclick="shareMaterial()">
+                                <i class="fas fa-share"></i> Chia sẻ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="material-sidebar">
+                    <div class="card">
+                        <h4>Thông tin khác</h4>
+                        <div class="info-item">
+                            <span>Danh mục</span>
+                            <span id="detail-category">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Môn học</span>
+                            <span id="detail-subject">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Kích thước</span>
+                            <span id="detail-size">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Ngày cập nhật</span>
+                            <span id="detail-updated">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card" id="detail-comments">
+                        <h4>Bình luận</h4>
+                        <div class="comment-form">
+                            <textarea class="form-control" placeholder="Viết bình luận..."></textarea>
+                            <button class="btn btn-primary btn-sm">Gửi</button>
+                        </div>
+                        <div class="comment-list" id="comment-list">
+                            <!-- Comments -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

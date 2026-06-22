@@ -1,0 +1,108 @@
+<!-- components/sidebar/sidebar.html -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="user-profile">
+            <div class="user-avatar">
+                <img src="assets/images/avatars/default.png" alt="Avatar" id="sidebar-avatar">
+                <span class="online-status"></span>
+            </div>
+            <div class="user-info">
+                <h4 id="sidebar-username">Khách</h4>
+                <span class="user-role" id="sidebar-role">Chưa đăng nhập</span>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <ul>
+            <li>
+                <a href="/" data-route="/" class="active">
+                    <i class="fas fa-home"></i>
+                    <span>Trang chủ</span>
+                </a>
+            </li>
+            <li>
+                <a href="/learning" data-route="/learning">
+                    <i class="fas fa-book"></i>
+                    <span>Học tập</span>
+                </a>
+            </li>
+            <li>
+                <a href="/knowledge" data-route="/knowledge">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Kiến thức</span>
+                </a>
+            </li>
+            <li>
+                <a href="/forum" data-route="/forum">
+                    <i class="fas fa-comments"></i>
+                    <span>Diễn đàn</span>
+                </a>
+            </li>
+            <li>
+                <a href="/qa" data-route="/qa">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Hỏi đáp</span>
+                </a>
+            </li>
+            <li>
+                <a href="/confession" data-route="/confession">
+                    <i class="fas fa-heart"></i>
+                    <span>Confession</span>
+                </a>
+            </li>
+            <li class="divider"></li>
+            <li>
+                <a href="/library" data-route="/library">
+                    <i class="fas fa-video"></i>
+                    <span>Thư viện</span>
+                </a>
+            </li>
+            <li>
+                <a href="/internship" data-route="/internship">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Việc làm & Thực tập</span>
+                </a>
+            </li>
+            <li>
+                <a href="/events" data-route="/events">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Sự kiện</span>
+                </a>
+            </li>
+            <li>
+                <a href="/clubs" data-route="/clubs">
+                    <i class="fas fa-users"></i>
+                    <span>Câu lạc bộ</span>
+                </a>
+            </li>
+            <li class="divider"></li>
+            <li>
+                <a href="/ranking" data-route="/ranking">
+                    <i class="fas fa-trophy"></i>
+                    <span>Bảng xếp hạng</span>
+                </a>
+            </li>
+            <li>
+                <a href="/profile" data-route="/profile">
+                    <i class="fas fa-user"></i>
+                    <span>Hồ sơ cá nhân</span>
+                </a>
+            </li>
+            <li>
+                <a href="/notifications" data-route="/notifications">
+                    <i class="fas fa-bell"></i>
+                    <span>Thông báo</span>
+                    <span class="badge notification-badge" id="notification-count">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+        <button class="dark-mode-toggle" id="sidebar-dark-toggle">
+            <i class="fas fa-moon"></i>
+            <span>Chế độ tối</span>
+        </button>
+    </div>
+</aside>

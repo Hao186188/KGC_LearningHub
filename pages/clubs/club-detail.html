@@ -1,0 +1,47 @@
+<!-- pages/clubs/club-detail.html -->
+<section class="club-detail-page">
+    <div class="container">
+        <div class="club-detail-container">
+            <div class="club-header">
+                <a href="/clubs" data-route="/clubs" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Quay lại câu lạc bộ
+                </a>
+                <div class="club-banner" id="club-banner">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h1 id="club-name">Chi tiết câu lạc bộ</h1>
+            </div>
+            
+            <div class="club-detail-content card">
+                <div class="club-info">
+                    <div class="club-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Chủ nhiệm: <strong id="club-president">-</strong></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users"></i>
+                            <span>Số thành viên: <strong id="club-members">0</strong></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Thời gian sinh hoạt: <strong id="club-meeting">-</strong></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Địa điểm: <strong id="club-location">-</strong></span>
+                        </div>
+                    </div>
+                    <div class="club-description" id="club-description">
+                        Mô tả câu lạc bộ...
+                    </div>
+                    <div class="club-actions">
+                        <button class="btn btn-primary" onclick="joinClub()">
+                            <i class="fas fa-user-plus"></i> Tham gia CLB
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

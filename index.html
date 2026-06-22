@@ -1,0 +1,465 @@
+<!-- index.html -->
+<<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nền tảng học tập dành riêng cho sinh viên Trường Cao đẳng Nghề Kiên Giang">
+    <meta name="theme-color" content="#1a73e8">
+    <title>KGC LearningHub - Nền tảng học tập sinh viên KGC</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/darkmode.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <!-- Component Styles -->
+    <link rel="stylesheet" href="components/navbar/navbar.css">
+    <link rel="stylesheet" href="components/sidebar/sidebar.css">
+    <link rel="stylesheet" href="components/footer/footer.css">
+    <link rel="stylesheet" href="components/modal/modal.css">
+    <link rel="stylesheet" href="components/card/card.css">
+    <link rel="stylesheet" href="components/searchbar/searchbar.css">
+    <link rel="stylesheet" href="components/notification/notification.css">
+    <link rel="stylesheet" href="components/loading/loading.css">
+    
+    <!-- Page Styles -->
+    <link rel="stylesheet" href="pages/home/home.css">
+    <link rel="stylesheet" href="pages/auth/auth.css">
+    <link rel="stylesheet" href="pages/learning/learning.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Initial loading state */
+        #app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        #main-content {
+            flex: 1;
+            padding: 20px 0;
+        }
+        .loading-spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--bg-tertiary);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Fix typing animation */
+        .typing-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid transparent;
+            animation: typing 3s steps(40) 1s 1 normal both, blink 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--primary-color); }
+        }
+        /* Fix mobile */
+        @media (max-width: 768px) {
+            .typing-text {
+                white-space: normal;
+                animation: none;
+                border-right: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="main-header"></header>
+        
+        <!-- Sidebar -->
+        <aside id="main-sidebar"></aside>
+        
+        <!-- Main Content -->
+        <main id="main-content">
+            <div class="container">
+                <div class="flex-center" style="min-height: 400px;">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer id="main-footer"></footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="components/navbar/navbar.js"></script>
+    <script src="components/sidebar/sidebar.js"></script>
+    <script src="components/footer/footer.js"></script>
+    <script src="components/modal/modal.js"></script>
+    <script src="components/searchbar/searchbar.js"></script>
+    <script src="components/loading/loading.js"></script>
+    <script src="services/userService.js"></script>
+    <script src="services/materialService.js"></script>
+    <script src="assets/js/router.js"></script>
+    <script src="assets/js/app.js"></script>
+    
+    <!-- Initialize mock data -->
+    <script>
+        (function() {
+            // Initialize mock data if not exists
+            if (!storage.get('users') || storage.get('users').length === 0) {
+                // Create admin user
+                const adminUser = {
+                    id: 'admin_001',
+                    fullName: 'Quản trị viên',
+                    mssv: 'ADMIN001',
+                    email: 'admin@kgc.edu.vn',
+                    password: 'Admin@123',
+                    department: 'cntt',
+                    major: 'Quản trị hệ thống',
+                    role: 'admin',
+                    avatar: null,
+                    points: 999,
+                    badges: ['top_contributor', 'expert'],
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Create sample users
+                const sampleUsers = [
+                    {
+                        id: 'user_001',
+                        fullName: 'Nguyễn Văn A',
+                        mssv: 'CDK12345',
+                        email: 'nguyenvana@kgc.edu.vn',
+                        password: 'Student@123',
+                        department: 'cntt',
+                        major: 'Lập trình Web',
+                        role: 'student',
+                        avatar: null,
+                        points: 150,
+                        badges: ['first_share', 'helpful'],
+                        createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'user_002',
+                        fullName: 'Trần Thị B',
+                        mssv: 'CDK12346',
+                        email: 'tranthib@kgc.edu.vn',
+                        password: 'Student@123',
+                        department: 'cntt',
+                        major: 'Mạng máy tính',
+                        role: 'student',
+                        avatar: null,
+                        points: 200,
+                        badges: ['top_contributor'],
+                        createdAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'user_003',
+                        fullName: 'Lê Văn C',
+                        mssv: 'CDK12347',
+                        email: 'levanc@kgc.edu.vn',
+                        password: 'Student@123',
+                        department: 'dien',
+                        major: 'Điện công nghiệp',
+                        role: 'student',
+                        avatar: null,
+                        points: 80,
+                        badges: [],
+                        createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                
+                const allUsers = [adminUser, ...sampleUsers];
+                storage.set('users', allUsers);
+            }
+            
+            // Initialize materials if not exists
+            if (!storage.get('materials') || storage.get('materials').length === 0) {
+                const sampleMaterials = [
+                    {
+                        id: 'mat_001',
+                        title: 'Giáo trình Lập trình Java cơ bản',
+                        description: 'Giáo trình đầy đủ về lập trình Java từ cơ bản đến nâng cao, bao gồm các ví dụ và bài tập thực hành',
+                        category: 'Giáo trình',
+                        subject: 'Lập trình Java',
+                        author: 'ThS. Nguyễn Văn A',
+                        authorId: 'user_001',
+                        fileUrl: 'uploads/materials/java-textbook.pdf',
+                        fileType: 'pdf',
+                        size: '2.5 MB',
+                        downloads: 234,
+                        views: 567,
+                        rating: 4.8,
+                        reviews: 45,
+                        tags: ['Java', 'OOP', 'Lập trình'],
+                        status: 'approved',
+                        createdAt: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString(),
+                        updatedAt: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'mat_002',
+                        title: 'Đề thi cuối kỳ Mạng máy tính',
+                        description: 'Đề thi cuối kỳ môn Mạng máy tính kèm đáp án chi tiết',
+                        category: 'Đề thi',
+                        subject: 'Mạng máy tính',
+                        author: 'ThS. Trần Thị B',
+                        authorId: 'user_002',
+                        fileUrl: 'uploads/materials/network-exam.pdf',
+                        fileType: 'pdf',
+                        size: '1.2 MB',
+                        downloads: 156,
+                        views: 389,
+                        rating: 4.5,
+                        reviews: 23,
+                        tags: ['Mạng', 'Đề thi', 'Cuối kỳ'],
+                        status: 'approved',
+                        createdAt: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString(),
+                        updatedAt: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'mat_003',
+                        title: 'Slide bài giảng Cơ sở dữ liệu',
+                        description: 'Slide bài giảng môn Cơ sở dữ liệu với các ví dụ minh họa và bài tập',
+                        category: 'Slide bài giảng',
+                        subject: 'Cơ sở dữ liệu',
+                        author: 'TS. Lê Văn C',
+                        authorId: 'user_003',
+                        fileUrl: 'uploads/materials/db-slides.pdf',
+                        fileType: 'pdf',
+                        size: '3.8 MB',
+                        downloads: 189,
+                        views: 423,
+                        rating: 4.7,
+                        reviews: 34,
+                        tags: ['SQL', 'Database', 'Slide'],
+                        status: 'approved',
+                        createdAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(),
+                        updatedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'mat_004',
+                        title: 'Báo cáo thực tập mẫu CNTT',
+                        description: 'Báo cáo thực tập mẫu cho sinh viên ngành Công nghệ thông tin',
+                        category: 'Báo cáo thực tập',
+                        subject: 'Thực tập',
+                        author: 'Nguyễn Văn A',
+                        authorId: 'user_001',
+                        fileUrl: 'uploads/materials/internship-report.docx',
+                        fileType: 'docx',
+                        size: '1.8 MB',
+                        downloads: 312,
+                        views: 678,
+                        rating: 4.9,
+                        reviews: 56,
+                        tags: ['Báo cáo', 'Thực tập', 'Mẫu'],
+                        status: 'approved',
+                        createdAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+                        updatedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                storage.set('materials', sampleMaterials);
+            }
+            
+            // Initialize articles if not exists
+            if (!storage.get('articles') || storage.get('articles').length === 0) {
+                const sampleArticles = [
+                    {
+                        id: 'art_001',
+                        title: '10 mẹo học lập trình hiệu quả cho người mới',
+                        content: 'Nội dung chi tiết về 10 mẹo học lập trình hiệu quả...',
+                        excerpt: 'Những kinh nghiệm quý báu giúp bạn học lập trình nhanh và hiệu quả hơn',
+                        category: 'Lập trình',
+                        author: 'Nguyễn Văn A',
+                        authorId: 'user_001',
+                        views: 456,
+                        likes: 89,
+                        status: 'published',
+                        createdAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString(),
+                        updatedAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'art_002',
+                        title: 'Kinh nghiệm thực tập tại FPT Software',
+                        content: 'Nội dung chi tiết về kinh nghiệm thực tập...',
+                        excerpt: 'Chia sẻ những trải nghiệm thực tế khi thực tập tại FPT Software',
+                        category: 'Thực tập',
+                        author: 'Trần Thị B',
+                        authorId: 'user_002',
+                        views: 389,
+                        likes: 67,
+                        status: 'published',
+                        createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(),
+                        updatedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'art_003',
+                        title: 'Hướng dẫn học Python cho người mới bắt đầu',
+                        content: 'Nội dung chi tiết về học Python...',
+                        excerpt: 'Lộ trình học Python từ cơ bản đến nâng cao cho người mới',
+                        category: 'Lập trình',
+                        author: 'Lê Văn C',
+                        authorId: 'user_003',
+                        views: 523,
+                        likes: 102,
+                        status: 'published',
+                        createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+                        updatedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                storage.set('articles', sampleArticles);
+            }
+            
+            // Initialize confessions if not exists
+            if (!storage.get('confessions') || storage.get('confessions').length === 0) {
+                const sampleConfessions = [
+                    {
+                        id: 'conf_001',
+                        content: 'Mình cảm thấy áp lực quá với kỳ thi sắp tới. Không biết có ai giống mình không?',
+                        category: 'Học tập',
+                        likes: 45,
+                        comments: 12,
+                        isAnonymous: true,
+                        status: 'approved',
+                        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'conf_002',
+                        content: 'Có ai muốn học nhóm môn Lập trình Web không? Mình đang cần tìm bạn học cùng.',
+                        category: 'Học tập',
+                        likes: 34,
+                        comments: 8,
+                        isAnonymous: true,
+                        status: 'approved',
+                        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'conf_003',
+                        content: 'Mình thích một bạn trong lớp nhưng không dám nói. Có ai cho mình lời khuyên không?',
+                        category: 'Tình cảm',
+                        likes: 67,
+                        comments: 23,
+                        isAnonymous: true,
+                        status: 'approved',
+                        createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                storage.set('confessions', sampleConfessions);
+            }
+            
+            // Initialize events if not exists
+            if (!storage.get('events') || storage.get('events').length === 0) {
+                const sampleEvents = [
+                    {
+                        id: 'evt_001',
+                        title: 'Workshop Lập trình Web với React',
+                        description: 'Khám phá cách xây dựng ứng dụng web hiện đại với React và các công cụ liên quan',
+                        category: 'Workshop',
+                        location: 'Phòng A101 - Trường Cao đẳng Nghề Kiên Giang',
+                        startTime: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+                        endTime: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000 + 4 * 60 * 60 * 1000).toISOString(),
+                        maxParticipants: 50,
+                        registered: 23,
+                        status: 'upcoming',
+                        icon: 'fa-code',
+                        color: '#1a73e8',
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'evt_002',
+                        title: 'Seminar: AI và Tương lai Công nghệ',
+                        description: 'Thảo luận về tác động của AI trong cuộc sống và công việc tương lai',
+                        category: 'Seminar',
+                        location: 'Hội trường - Trường Cao đẳng Nghề Kiên Giang',
+                        startTime: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+                        endTime: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000 + 3 * 60 * 60 * 1000).toISOString(),
+                        maxParticipants: 100,
+                        registered: 67,
+                        status: 'upcoming',
+                        icon: 'fa-robot',
+                        color: '#34a853',
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'evt_003',
+                        title: 'Cuộc thi Lập trình sinh viên KGC 2024',
+                        description: 'Cuộc thi lập trình dành cho sinh viên các khoa CNTT, Điện tử và Cơ khí',
+                        category: 'Cuộc thi',
+                        location: 'Phòng máy tính - Trường Cao đẳng Nghề Kiên Giang',
+                        startTime: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                        endTime: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+                        maxParticipants: 30,
+                        registered: 28,
+                        status: 'ongoing',
+                        icon: 'fa-trophy',
+                        color: '#fbbc04',
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                storage.set('events', sampleEvents);
+            }
+            
+            // Initialize notifications if not exists
+            if (!storage.get('notifications') || storage.get('notifications').length === 0) {
+                const sampleNotifications = [
+                    {
+                        id: 'noti_001',
+                        title: 'Tài liệu mới được thêm',
+                        message: 'Giáo trình Lập trình Java vừa được thêm vào kho tài liệu',
+                        type: 'info',
+                        icon: 'fa-info-circle',
+                        isRead: false,
+                        createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'noti_002',
+                        title: 'Bài viết của bạn được duyệt',
+                        message: 'Bài viết "10 mẹo học lập trình" của bạn đã được duyệt',
+                        type: 'success',
+                        icon: 'fa-check-circle',
+                        isRead: false,
+                        createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString()
+                    },
+                    {
+                        id: 'noti_003',
+                        title: 'Nhắc nhở nộp bài tập',
+                        message: 'Hạn nộp bài tập môn Cơ sở dữ liệu là ngày 15/12/2024',
+                        type: 'warning',
+                        icon: 'fa-exclamation-triangle',
+                        isRead: true,
+                        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                storage.set('notifications', sampleNotifications);
+            }
+            
+            console.log('Mock data initialized successfully');
+        })();
+    </script>
+</body>
+</html>

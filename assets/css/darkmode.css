@@ -1,0 +1,131 @@
+/* assets/css/darkmode.css - Hoàn chỉnh */
+[data-theme="dark"] {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --text-primary: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
+    --shadow-xl: 0 20px 25px rgba(0,0,0,0.5);
+}
+
+[data-theme="dark"] .navbar {
+    background: var(--bg-primary);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .card {
+    background: var(--bg-primary);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .form-control {
+    background: var(--bg-primary);
+    border-color: rgba(255,255,255,0.1);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-control:focus {
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .navbar-menu a:hover,
+[data-theme="dark"] .navbar-menu a.active {
+    background: rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .dropdown-menu {
+    background: var(--bg-primary);
+    border-color: rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .dropdown-menu a:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .stat-card {
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .topic-item,
+[data-theme="dark"] .question-item,
+[data-theme="dark"] .job-item {
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .event-card,
+[data-theme="dark"] .club-card {
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .video-card {
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .admin-card {
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .report-card {
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .modal-container {
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .sidebar {
+    background: var(--bg-primary);
+    border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .sidebar-nav ul li a:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .sidebar-nav ul li a.active {
+    background: var(--primary-color);
+}
+
+[data-theme="dark"] .footer {
+    background: var(--bg-primary);
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .notification-item {
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .notification-item.unread {
+    background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .skeleton {
+    background: var(--bg-tertiary);
+}
+
+/* Dark mode toggle button */
+[data-theme="dark"] .dark-mode-toggle {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .dark-mode-toggle:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-primary);
+}
+
+/* Scrollbar dark mode */
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}

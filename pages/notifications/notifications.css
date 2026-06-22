@@ -1,0 +1,206 @@
+/* pages/notifications/notifications.css */
+.notifications-page {
+    padding: var(--spacing-xl) 0;
+}
+
+.notifications-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.notifications-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.notifications-filters {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    cursor: pointer;
+}
+
+.notification-item:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.notification-item.unread {
+    border-left-color: var(--primary-color);
+    background: var(--bg-secondary);
+}
+
+.notification-item .noti-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.notification-item .noti-icon.info {
+    background: rgba(26, 115, 232, 0.1);
+    color: var(--primary-color);
+}
+
+.notification-item .noti-icon.success {
+    background: rgba(52, 168, 83, 0.1);
+    color: var(--success);
+}
+
+.notification-item .noti-icon.warning {
+    background: rgba(251, 188, 4, 0.1);
+    color: var(--warning);
+}
+
+.notification-item .noti-icon.error {
+    background: rgba(234, 67, 53, 0.1);
+    color: var(--danger);
+}
+
+.notification-item .noti-content {
+    flex: 1;
+}
+
+.notification-item .noti-content .noti-title {
+    font-weight: 600;
+    font-size: var(--font-size-md);
+    margin-bottom: 2px;
+}
+
+.notification-item .noti-content .noti-message {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.notification-item .noti-content .noti-time {
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.notification-item .noti-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.notification-item .noti-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+}
+
+.notification-item .noti-actions button:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.notification-item .noti-actions button.mark-read {
+    color: var(--primary-color);
+}
+
+.notification-item .noti-actions button.delete {
+    color: var(--danger);
+}
+
+.notifications-empty {
+    text-align: center;
+    padding: 60px 0;
+}
+
+.notifications-empty i {
+    font-size: 48px;
+    color: var(--text-secondary);
+    opacity: 0.3;
+    margin-bottom: var(--spacing-md);
+}
+
+.notifications-empty h3 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.notifications-empty p {
+    color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .notifications-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .notifications-actions {
+        flex-direction: column;
+    }
+    
+    .notifications-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .notifications-filters {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: var(--spacing-sm);
+    }
+    
+    .notifications-filters .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
+    .notification-item {
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+    
+    .notification-item .noti-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .notification-item {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .notification-item .noti-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+}

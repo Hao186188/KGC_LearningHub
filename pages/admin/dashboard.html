@@ -1,0 +1,75 @@
+<!-- pages/admin/dashboard.html -->
+<section class="admin-page">
+    <div class="container">
+        <div class="admin-header">
+            <h1 class="section-title">📊 Quản trị hệ thống</h1>
+            <p class="admin-subtitle">Tổng quan và quản lý KGC LearningHub</p>
+        </div>
+        
+        <div class="admin-stats">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #1a73e8;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="admin-users">0</span>
+                    <span class="stat-label">Người dùng</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #34a853;">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="admin-materials">0</span>
+                    <span class="stat-label">Tài liệu</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fbbc04;">
+                    <i class="fas fa-pen"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="admin-articles">0</span>
+                    <span class="stat-label">Bài viết</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #ea4335;">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="admin-confessions">0</span>
+                    <span class="stat-label">Confession</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-grid">
+            <div class="admin-card card">
+                <h3>Quản lý nhanh</h3>
+                <div class="admin-actions">
+                    <a href="/admin/users" data-route="/admin/users" class="admin-action">
+                        <i class="fas fa-users"></i>
+                        <span>Quản lý người dùng</span>
+                    </a>
+                    <a href="/admin/materials" data-route="/admin/materials" class="admin-action">
+                        <i class="fas fa-book"></i>
+                        <span>Quản lý tài liệu</span>
+                    </a>
+                    <a href="/admin/reports" data-route="/admin/reports" class="admin-action">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Báo cáo thống kê</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="admin-card card">
+                <h3>Hoạt động gần đây</h3>
+                <div class="admin-activity" id="admin-activity">
+                    <!-- Activity loaded by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

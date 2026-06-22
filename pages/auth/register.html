@@ -1,0 +1,95 @@
+<!-- pages/auth/register.html -->
+<section class="auth-page">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card card card-glass">
+                <div class="auth-header">
+                    <img src="assets/images/logo/logo.svg" alt="KGC LearningHub" class="auth-logo">
+                    <h2>Đăng ký tài khoản</h2>
+                    <p>Tham gia cộng đồng học tập của sinh viên KGC</p>
+                </div>
+                
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label">Họ và tên</label>
+                        <input type="text" id="register-fullname" class="form-control" placeholder="Nhập họ và tên" required>
+                        <div class="form-error" id="fullname-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">MSSV</label>
+                        <input type="text" id="register-mssv" class="form-control" placeholder="Nhập mã số sinh viên" required>
+                        <div class="form-error" id="mssv-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="Nhập email trường" required>
+                        <div class="form-error" id="email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Khoa</label>
+                        <select id="register-department" class="form-control" required>
+                            <option value="">Chọn khoa</option>
+                            <option value="cntt">Công nghệ thông tin</option>
+                            <option value="dien">Điện - Điện tử</option>
+                            <option value="cokhi">Cơ khí</option>
+                            <option value="ketoan">Kế toán</option>
+                            <option value="qtkd">Quản trị kinh doanh</option>
+                            <option value="dulich">Du lịch</option>
+                            <option value="ngoaingu">Ngoại ngữ</option>
+                        </select>
+                        <div class="form-error" id="department-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Ngành học</label>
+                        <input type="text" id="register-major" class="form-control" placeholder="Nhập ngành học" required>
+                        <div class="form-error" id="major-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Mật khẩu</label>
+                        <div class="password-input">
+                            <input type="password" id="register-password" class="form-control" placeholder="Nhập mật khẩu" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword('register-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="password-strength">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Độ mạnh mật khẩu</span>
+                        </div>
+                        <div class="form-error" id="password-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Xác nhận mật khẩu</label>
+                        <div class="password-input">
+                            <input type="password" id="register-confirm-password" class="form-control" placeholder="Nhập lại mật khẩu" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword('register-confirm-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="form-error" id="confirm-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="register-terms" required>
+                            <span>Tôi đồng ý với <a href="#">Điều khoản sử dụng</a> và <a href="#">Chính sách bảo mật</a></span>
+                        </label>
+                        <div class="form-error" id="terms-error"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Đăng ký</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Đã có tài khoản? <a href="/login" data-route="/login">Đăng nhập</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

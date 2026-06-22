@@ -1,0 +1,20 @@
+// data/users.json
+{
+    "users": [
+        {
+            "id": 1,
+            "fullName": "Nguyễn Văn A",
+            "mssv": "CDK12345",
+            "email": "nguyenvana@kgc.edu.vn",
+            "department": "Công nghệ thông tin",
+            "major": "Lập trình Web",
+            "password": "hashed_password",
+            "role": "student",
+            "avatar": "avatar1.jpg",
+            "points": 250,
+            "badges": ["Chia sẻ nhiệt tình", "Hỗ trợ tích cực"],
+            "createdAt": "2024-01-15T08:00:00Z"
+        }
+    ]
+}
+

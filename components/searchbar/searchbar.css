@@ -1,0 +1,131 @@
+/* components/searchbar/searchbar.css */
+.searchbar {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+}
+
+.searchbar-container {
+    display: flex;
+    align-items: center;
+    background: var(--bg-primary);
+    border: 2px solid var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.searchbar-container:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+.searchbar-icon {
+    padding: 0 var(--spacing-md);
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.searchbar-input {
+    flex: 1;
+    border: none;
+    padding: var(--spacing-sm) 0;
+    font-size: var(--font-size-md);
+    background: transparent;
+    color: var(--text-primary);
+    outline: none;
+}
+
+.searchbar-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.searchbar-btn {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.searchbar-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.searchbar-suggestions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    z-index: 100;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.searchbar-suggestions.active {
+    display: block;
+}
+
+.searchbar-suggestions .suggestion-item {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--text-secondary);
+}
+
+.searchbar-suggestions .suggestion-item:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.searchbar-suggestions .suggestion-item i {
+    width: 20px;
+    text-align: center;
+}
+
+.searchbar-suggestions .suggestion-item .highlight {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Searchbar sizes */
+.searchbar.small {
+    max-width: 300px;
+}
+
+.searchbar.large {
+    max-width: 800px;
+}
+
+.searchbar.full {
+    max-width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .searchbar {
+        max-width: 100%;
+    }
+    
+    .searchbar-btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .searchbar-btn span {
+        display: none;
+    }
+}

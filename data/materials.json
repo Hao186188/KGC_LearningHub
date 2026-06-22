@@ -1,0 +1,21 @@
+// data/materials.json
+{
+    "materials": [
+        {
+            "id": 1,
+            "title": "Giáo trình Lập trình Java",
+            "description": "Giáo trình đầy đủ về lập trình Java từ cơ bản đến nâng cao",
+            "category": "Giáo trình",
+            "subject": "Lập trình Java",
+            "author": "ThS. Nguyễn Văn A",
+            "fileUrl": "uploads/materials/java-textbook.pdf",
+            "fileType": "pdf",
+            "size": "2.5MB",
+            "downloads": 234,
+            "rating": 4.8,
+            "reviews": 45,
+            "tags": ["Java", "OOP", "Lập trình"],
+            "createdAt": "2024-01-20T10:00:00Z"
+        }
+    ]
+}
