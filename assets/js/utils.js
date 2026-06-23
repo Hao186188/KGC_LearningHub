@@ -2,7 +2,7 @@
 (function() {
     'use strict';
     
-    // Format date
+    // === DATE FORMAT ===
     window.formatDate = function(date) {
         if (!date) return 'N/A';
         const d = new Date(date);
@@ -20,7 +20,6 @@
         return d.toLocaleDateString('vi-VN');
     };
     
-    // Format date full
     window.formatDateFull = function(date) {
         if (!date) return 'N/A';
         const d = new Date(date);
@@ -34,56 +33,29 @@
         });
     };
     
-    // Truncate text
-    window.truncateText = function(text, maxLength = 100) {
-        if (!text) return '';
-        if (text.length <= maxLength) return text;
-        return text.substring(0, maxLength) + '...';
-    };
-    
-    // Generate random ID
+    // === GENERATE ID ===
     window.generateId = function() {
         return Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 9);
     };
     
-    // Debounce function
-    window.debounce = function(func, wait = 300) {
-        let timeout;
-        return function(...args) {
-            clearTimeout(timeout);
-            timeout = setTimeout(() => func.apply(this, args), wait);
-        };
+    // === TEXT UTILITIES ===
+    window.truncateText = function(text, maxLength = 100) {
+        if (!text) return '';
+        return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
     };
     
-    // Throttle function
-    window.throttle = function(func, limit = 300) {
-        let inThrottle;
-        return function(...args) {
-            if (!inThrottle) {
-                func.apply(this, args);
-                inThrottle = true;
-                setTimeout(() => inThrottle = false, limit);
-            }
-        };
+    window.capitalizeFirst = function(str) {
+        if (!str) return '';
+        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     };
     
-    // Get file extension
+    // === FILE UTILITIES ===
     window.getFileExtension = function(filename) {
         if (!filename) return '';
         return filename.split('.').pop().toLowerCase();
     };
     
-    // Format file size
-    window.formatFileSize = function(bytes) {
-        if (bytes === 0) return '0 Bytes';
-        const k = 1024;
-        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-    };
-    
-    // Get icon for file type
-    window.getFileIcon = function(fileType) {
+    window.getFileIcon = function(type) {
         const icons = {
             'pdf': 'fa-file-pdf',
             'doc': 'fa-file-word',
@@ -100,10 +72,174 @@
             'png': 'fa-file-image',
             'gif': 'fa-file-image'
         };
-        return icons[fileType] || 'fa-file';
+        return icons[type] || 'fa-file';
     };
     
-    // Get color for category
+    window.formatFileSize = function(bytes) {
+        if (!bytes || bytes === 0) return '0 B';
+        const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(1024));
+        return (bytes / Math.pow(1024, i)).toFixed(2) + ' ' + sizes[i];
+    };
+    
+    // === DEBOUNCE & THROTTLE ===
+    window.debounce = function(func, wait = 300) {
+        let timeout;
+        return function(...args) {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func.apply(this, args), wait);
+        };
+    };
+    
+    window.throttle = function(func, limit = 300) {
+        let inThrottle;
+        return function(...args) {
+            if (!inThrottle) {
+                func.apply(this, args);
+                inThrottle = true;
+                setTimeout(() => inThrottle = false, limit);
+            }
+        };
+    };
+    
+    // === NOTIFICATION ===
+    window.showNotification = function(message, type = 'info', duration = 3000) {
+        const container = document.getElementById('notification-container') || createNotificationContainer();
+        
+        const colors = {
+            success: '#34a853',
+            error: '#ea4335',
+            warning: '#fbbc04',
+            info: '#1a73e8'
+        };
+        
+        const icons = {
+            success: 'fa-check-circle',
+            error: 'fa-exclamation-circle',
+            warning: 'fa-exclamation-triangle',
+            info: 'fa-info-circle'
+        };
+        
+        const el = document.createElement('div');
+        el.className = `notification-${type}`;
+        el.innerHTML = `
+            <i class="fas ${icons[type]}"></i>
+            <span>${message}</span>
+            <button onclick="this.parentElement.remove()">&times;</button>
+        `;
+        el.style.cssText = `
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+            padding: 12px 20px; 
+            background: ${colors[type]}; 
+            color: ${type === 'warning' ? '#333' : 'white'};
+            border-radius: 8px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin-bottom: 8px; 
+            animation: slideInRight 0.3s ease-out;
+            min-width: 280px; 
+            max-width: 450px;
+        `;
+        
+        const closeBtn = el.querySelector('button');
+        closeBtn.style.cssText = `
+            background: none; 
+            border: none; 
+            color: inherit;
+            font-size: 20px; 
+            cursor: pointer; 
+            margin-left: auto; 
+            opacity: 0.7;
+            padding: 0 4px;
+        `;
+        closeBtn.addEventListener('mouseenter', () => closeBtn.style.opacity = '1');
+        closeBtn.addEventListener('mouseleave', () => closeBtn.style.opacity = '0.7');
+        
+        container.appendChild(el);
+        
+        setTimeout(() => {
+            el.style.animation = 'slideOutRight 0.3s ease-in';
+            setTimeout(() => el.remove(), 300);
+        }, duration);
+    };
+    
+    function createNotificationContainer() {
+        const container = document.createElement('div');
+        container.id = 'notification-container';
+        container.style.cssText = `
+            position: fixed; 
+            top: 80px; 
+            right: 20px; 
+            z-index: 9999;
+            display: flex; 
+            flex-direction: column; 
+            align-items: flex-end;
+            pointer-events: none;
+            max-width: 100%;
+        `;
+        container.addEventListener('click', e => {
+            if (e.target.closest('.notification-success, .notification-error, .notification-warning, .notification-info')) {
+                e.stopPropagation();
+            }
+        });
+        document.body.appendChild(container);
+        
+        // Add animation styles if not exists
+        if (!document.getElementById('notification-styles')) {
+            const style = document.createElement('style');
+            style.id = 'notification-styles';
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+                .notification-success, .notification-error, .notification-warning, .notification-info {
+                    pointer-events: auto;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        return container;
+    }
+    
+    // === DOM UTILITIES ===
+    window.$ = function(selector, context = document) {
+        return context.querySelector(selector);
+    };
+    
+    window.$$ = function(selector, context = document) {
+        return [...context.querySelectorAll(selector)];
+    };
+    
+    window.on = function(element, event, handler) {
+        if (typeof element === 'string') {
+            element = document.querySelector(element);
+        }
+        if (element) {
+            element.addEventListener(event, handler);
+        }
+    };
+    
+    // === VALIDATION ===
+    window.isEmail = function(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    };
+    
+    window.isMSSV = function(mssv) {
+        return /^CDK\d{5}$/.test(mssv);
+    };
+    
+    window.isPhone = function(phone) {
+        return /^[0-9]{10,11}$/.test(phone);
+    };
+    
+    // === COLOR UTILITIES ===
     window.getCategoryColor = function(category) {
         const colors = {
             'Giáo trình': '#1a73e8',
@@ -119,17 +255,6 @@
         return colors[category] || '#1a73e8';
     };
     
-    // Get color for role
-    window.getRoleColor = function(role) {
-        const colors = {
-            'admin': '#ea4335',
-            'teacher': '#fbbc04',
-            'student': '#1a73e8'
-        };
-        return colors[role] || '#1a73e8';
-    };
-    
-    // Get role name
     window.getRoleName = function(role) {
         const names = {
             'admin': 'Quản trị viên',
@@ -139,22 +264,6 @@
         return names[role] || 'Sinh viên';
     };
     
-    // Get status badge class
-    window.getStatusBadgeClass = function(status) {
-        const classes = {
-            'pending': 'badge-warning',
-            'approved': 'badge-success',
-            'rejected': 'badge-danger',
-            'active': 'badge-success',
-            'inactive': 'badge-secondary',
-            'upcoming': 'badge-primary',
-            'ongoing': 'badge-success',
-            'past': 'badge-secondary'
-        };
-        return classes[status] || 'badge-secondary';
-    };
-    
-    // Get status name
     window.getStatusName = function(status) {
         const names = {
             'pending': 'Chờ duyệt',
@@ -169,113 +278,6 @@
         return names[status] || status;
     };
     
-    // Show notification
-    window.showNotification = function(message, type = 'info', duration = 3000) {
-        const container = document.getElementById('notification-container') || createNotificationContainer();
-        
-        const notification = document.createElement('div');
-        notification.className = `notification notification-${type}`;
-        
-        const icons = {
-            'success': 'fa-check-circle',
-            'error': 'fa-exclamation-circle',
-            'warning': 'fa-exclamation-triangle',
-            'info': 'fa-info-circle'
-        };
-        
-        notification.innerHTML = `
-            <div class="notification-icon">
-                <i class="fas ${icons[type] || icons.info}"></i>
-            </div>
-            <div class="notification-content">${message}</div>
-            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
-        `;
-        
-        notification.style.cssText = `
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            background: ${type === 'success' ? '#34a853' : 
-                         type === 'error' ? '#ea4335' : 
-                         type === 'warning' ? '#fbbc04' : 
-                         '#1a73e8'};
-            color: ${type === 'warning' ? '#333' : 'white'};
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            margin-bottom: 8px;
-            animation: slideInRight 0.4s ease-out;
-            min-width: 280px;
-            max-width: 450px;
-            position: relative;
-        `;
-        
-        const closeBtn = notification.querySelector('.notification-close');
-        if (closeBtn) {
-            closeBtn.style.cssText = `
-                background: none;
-                border: none;
-                color: ${type === 'warning' ? '#333' : 'white'};
-                font-size: 20px;
-                cursor: pointer;
-                padding: 0 4px;
-                opacity: 0.7;
-                transition: opacity 0.3s ease;
-                margin-left: auto;
-            `;
-            closeBtn.addEventListener('mouseenter', () => {
-                closeBtn.style.opacity = '1';
-            });
-            closeBtn.addEventListener('mouseleave', () => {
-                closeBtn.style.opacity = '0.7';
-            });
-        }
-        
-        container.appendChild(notification);
-        
-        setTimeout(() => {
-            notification.style.animation = 'slideOutRight 0.4s ease-in';
-            setTimeout(() => notification.remove(), 400);
-        }, duration);
-    };
-    
-    function createNotificationContainer() {
-        const container = document.createElement('div');
-        container.id = 'notification-container';
-        container.style.cssText = `
-            position: fixed;
-            top: 80px;
-            right: 20px;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            max-width: 100%;
-            pointer-events: none;
-        `;
-        container.addEventListener('click', (e) => {
-            if (e.target.closest('.notification')) {
-                e.stopPropagation();
-            }
-        });
-        document.body.appendChild(container);
-        return container;
-    }
-    
-    // Add animation styles if not exists
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        @keyframes slideOutRight {
-            from { transform: translateX(0); opacity: 1; }
-            to { transform: translateX(100%); opacity: 0; }
-        }
-        .notification {
-            pointer-events: auto;
-        }
-    `;
-    document.head.appendChild(style);
+    // Đảm bảo các hàm được export
+    console.log('Utils loaded successfully');
 })();

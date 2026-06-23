@@ -1,0 +1,17 @@
+/* pages/learning/upload-material.css */
+.upload-material-page {
+    padding: var(--spacing-xl) 0;
+}
+.upload-material-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+.upload-subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-size-md);
+    margin-top: var(--spacing-xs);
+    margin-bottom: var(--spacing-xl);
+}
+.upload-form {
+    padding: var(--spacing-xl);
+}

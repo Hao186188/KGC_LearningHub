@@ -2,110 +2,30 @@
 <section class="learning-page">
     <div class="container">
         <div class="learning-header">
-            <h1 class="section-title">📚 Kho Học Tập</h1>
-            <div class="learning-actions">
-                <button class="btn btn-primary" onclick="openUploadModal()">
-                    <i class="fas fa-upload"></i> Upload tài liệu
-                </button>
-            </div>
+            <h1 class="section-title">📚 Kho học tập</h1>
+            <button class="btn btn-primary" onclick="window.router?.navigate('/learning/upload')">
+                <i class="fas fa-upload"></i> Upload tài liệu
+            </button>
         </div>
         
-        <!-- Search and Filter -->
         <div class="learning-filters">
             <div class="search-box">
                 <i class="fas fa-search"></i>
-                <input type="text" id="search-input" placeholder="Tìm kiếm tài liệu..." class="form-control">
+                <input type="text" id="search-input" class="form-control" placeholder="Tìm kiếm tài liệu...">
             </div>
-            
             <div class="filter-group">
                 <select id="category-filter" class="form-control">
                     <option value="">Tất cả danh mục</option>
-                    <option value="Giáo trình">Giáo trình</option>
-                    <option value="Slide bài giảng">Slide bài giảng</option>
-                    <option value="Tài liệu tham khảo">Tài liệu tham khảo</option>
-                    <option value="Đề thi">Đề thi</option>
-                    <option value="Đáp án">Đáp án</option>
-                    <option value="Tài liệu thực hành">Tài liệu thực hành</option>
-                    <option value="Đồ án mẫu">Đồ án mẫu</option>
-                    <option value="Báo cáo thực tập">Báo cáo thực tập</option>
-                    <option value="Ebook">Ebook</option>
+                    ${CONFIG.MATERIAL_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
                 </select>
-                
                 <select id="department-filter" class="form-control">
                     <option value="">Tất cả khoa</option>
-                    <option value="cntt">Công nghệ thông tin</option>
-                    <option value="dien">Điện - Điện tử</option>
-                    <option value="cokhi">Cơ khí</option>
-                    <option value="ketoan">Kế toán</option>
-                    <option value="qtkd">Quản trị kinh doanh</option>
-                    <option value="dulich">Du lịch</option>
-                    <option value="ngoaingu">Ngoại ngữ</option>
+                    ${CONFIG.DEPARTMENTS.map(d => `<option value="${d.id}">${d.name}</option>`).join('')}
                 </select>
             </div>
         </div>
         
-        <!-- Materials Grid -->
-        <div class="materials-grid" id="learning-materials">
-            <!-- Materials loaded by JS -->
-        </div>
-        
-        <!-- Pagination -->
-        <div class="pagination" id="pagination">
-            <!-- Pagination loaded by JS -->
-        </div>
+        <div class="materials-grid" id="learning-materials"></div>
+        <div class="pagination" id="learning-pagination"></div>
     </div>
 </section>
-
-<!-- Upload Modal -->
-<div class="modal" id="upload-modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h3>Upload tài liệu</h3>
-            <button class="modal-close" onclick="closeUploadModal()">&times;</button>
-        </div>
-        <div class="modal-body">
-            <form id="upload-form">
-                <div class="form-group">
-                    <label class="form-label">Tiêu đề</label>
-                    <input type="text" id="upload-title" class="form-control" placeholder="Nhập tiêu đề tài liệu" required>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label">Mô tả</label>
-                    <textarea id="upload-description" class="form-control" rows="4" placeholder="Mô tả nội dung tài liệu"></textarea>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label">Danh mục</label>
-                    <select id="upload-category" class="form-control" required>
-                        <option value="">Chọn danh mục</option>
-                        <option value="Giáo trình">Giáo trình</option>
-                        <option value="Slide bài giảng">Slide bài giảng</option>
-                        <option value="Tài liệu tham khảo">Tài liệu tham khảo</option>
-                        <option value="Đề thi">Đề thi</option>
-                        <option value="Đáp án">Đáp án</option>
-                        <option value="Tài liệu thực hành">Tài liệu thực hành</option>
-                        <option value="Đồ án mẫu">Đồ án mẫu</option>
-                        <option value="Báo cáo thực tập">Báo cáo thực tập</option>
-                        <option value="Ebook">Ebook</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label">File (PDF, DOC, PPT, ZIP)</label>
-                    <input type="file" id="upload-file" class="form-control" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip" required>
-                    <small>Kích thước tối đa: 50MB</small>
-                </div>
-                
-                <div class="form-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="upload-terms" required>
-                        <span>Tôi xác nhận tài liệu này không vi phạm bản quyền</span>
-                    </label>
-                </div>
-                
-                <button type="submit" class="btn btn-primary btn-block">Upload</button>
-            </form>
-        </div>
-    </div>
-</div>

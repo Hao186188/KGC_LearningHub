@@ -1,25 +1,126 @@
 /* assets/css/responsive.css */
-/* Mobile First */
 
-/* Tablet */
+/* === TABLET (max-width: 1024px) === */
 @media (max-width: 1024px) {
-    .grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .categories-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* Mobile */
+/* === MOBILE (max-width: 768px) === */
 @media (max-width: 768px) {
-    .grid-2,
-    .grid-3,
-    .grid-4 {
+    /* Root */
+    :root {
+        --spacing-xl: 24px;
+        --spacing-2xl: 32px;
+        --font-size-3xl: 32px;
+        --font-size-2xl: 24px;
+        --font-size-xl: 20px;
+    }
+
+    /* Container */
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+
+    /* Grid */
+    .grid-2, .grid-3, .grid-4 {
         grid-template-columns: 1fr;
     }
-    
+
+    /* Stats */
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Categories */
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Cards Grid */
+    .materials-grid,
+    .articles-grid,
+    .confessions-grid,
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    /* Auth */
+    .auth-card {
+        padding: var(--spacing-lg);
+    }
+
+    /* Hero */
+    .hero-title {
+        font-size: var(--font-size-2xl);
+    }
+    .hero-buttons {
+        flex-direction: column;
+    }
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Admin */
+    .admin-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Profile */
+    .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .profile-details {
+        flex-direction: column;
+        align-items: center;
+    }
+    .profile-header-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Learning */
+    .learning-filters {
+        flex-direction: column;
+    }
+    .filter-group {
+        flex-direction: column;
+    }
+    .filter-group .form-control {
+        width: 100%;
+    }
+
+    /* Form */
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    /* Pagination */
+    .pagination .btn {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        min-width: 32px;
+    }
+
+    /* Navbar */
     .navbar-menu {
         display: none;
         position: absolute;
@@ -30,17 +131,15 @@
         flex-direction: column;
         padding: var(--spacing-md);
         box-shadow: var(--shadow-lg);
+        border-top: 1px solid var(--bg-tertiary);
     }
-    
     .navbar-menu.active {
         display: flex;
     }
-    
     .navbar-menu a {
         width: 100%;
         padding: var(--spacing-sm);
     }
-    
     .mobile-menu-toggle {
         display: block;
         background: none;
@@ -48,223 +147,92 @@
         font-size: var(--font-size-xl);
         cursor: pointer;
         color: var(--text-primary);
-    }
-    
-    .section-title {
-        font-size: var(--font-size-xl);
-    }
-    
-    .container {
-        padding: 0 var(--spacing-sm);
-    }
-    
-    .card {
-        padding: var(--spacing-md);
+        padding: var(--spacing-sm);
     }
 }
 
-/* Small Mobile */
+/* === SMALL MOBILE (max-width: 480px) === */
 @media (max-width: 480px) {
     :root {
         --font-size-md: 14px;
         --font-size-lg: 16px;
-        --font-size-xl: 20px;
-        --font-size-2xl: 24px;
+        --font-size-xl: 18px;
+        --font-size-2xl: 22px;
+        --font-size-3xl: 28px;
     }
-    
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+    .profile-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
     .btn {
         width: 100%;
         justify-content: center;
     }
-}
 
-/* Desktop */
-@media (min-width: 769px) {
-    .mobile-menu-toggle {
-        display: none;
+    .hero-banner {
+        padding: 40px 0;
+        border-radius: 0 0 30px 30px;
     }
-}
 
-/* assets/css/responsive.css */
-/* Tablet */
-@media (max-width: 1024px) {
-    .grid-4 {
-        grid-template-columns: repeat(2, 1fr);
+    .modal-container {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        height: 100vh;
     }
-    
-    .grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .categories-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-    :root {
-        --spacing-xl: 24px;
-        --spacing-2xl: 32px;
-    }
-    
-    .container {
-        padding: 0 var(--spacing-md);
-    }
-    
-    .grid-2,
-    .grid-3,
-    .grid-4 {
-        grid-template-columns: 1fr;
-    }
-    
-    .navbar-container {
-        flex-wrap: wrap;
-    }
-    
-    .navbar-menu {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        padding: var(--spacing-md) 0;
-        border-top: 1px solid var(--bg-tertiary);
-    }
-    
-    .navbar-menu.active {
-        display: flex;
-    }
-    
-    .navbar-menu a {
-        width: 100%;
-        padding: var(--spacing-sm) 0;
-    }
-    
-    .mobile-menu-toggle {
-        display: block;
-    }
-    
-    .hero-title {
-        font-size: var(--font-size-2xl);
-    }
-    
-    .hero-buttons {
+    .modal-footer {
         flex-direction: column;
     }
-    
-    .hero-buttons .btn {
+    .modal-footer .btn {
         width: 100%;
         justify-content: center;
     }
-    
-    .stats-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-    
-    .categories-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-    
-    .materials-grid,
-    .articles-grid,
-    .confessions-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: var(--spacing-lg);
-    }
-    
-    .auth-card {
-        padding: var(--spacing-lg);
-    }
-    
-    .learning-filters {
-        flex-direction: column;
-    }
-    
-    .filter-group {
-        flex-direction: column;
-    }
-    
-    .filter-group .form-control {
-        width: 100%;
-    }
-    
-    .material-actions {
-        flex-direction: column;
-    }
-    
-    .material-actions .btn {
-        width: 100%;
-    }
 }
 
-/* Small Mobile */
-@media (max-width: 480px) {
-    :root {
-        --font-size-md: 14px;
-        --font-size-lg: 16px;
-        --font-size-xl: 20px;
-        --font-size-2xl: 24px;
-        --font-size-3xl: 32px;
-    }
-    
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .categories-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .form-options {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--spacing-sm);
-    }
-    
-    .pagination .btn {
-        font-size: var(--font-size-sm);
-        padding: var(--spacing-xs) var(--spacing-sm);
-        min-width: 32px;
-    }
-}
-
-/* Desktop */
+/* === DESKTOP (min-width: 769px) === */
 @media (min-width: 769px) {
     .mobile-menu-toggle {
         display: none !important;
     }
-    
     .navbar-menu {
         display: flex !important;
     }
 }
 
-/* Print styles */
+/* === PRINT === */
 @media print {
     .navbar,
     .footer,
     .hero-banner,
-    .btn {
+    .btn,
+    .sidebar,
+    .dark-mode-toggle,
+    .no-print {
         display: none !important;
     }
-    
     body {
         background: white !important;
+        color: black !important;
     }
-    
     .card {
         box-shadow: none !important;
         border: 1px solid #ddd !important;
+    }
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
     }
 }

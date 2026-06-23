@@ -1,23 +1,23 @@
-// assets/js/auth.js - Hoàn chỉnh
+// assets/js/auth.js
 (function() {
     'use strict';
     
-    // Toggle password visibility
+    // === TOGGLE PASSWORD ===
     window.togglePassword = function(inputId) {
         const input = document.getElementById(inputId);
         if (!input) return;
         
-        const button = input.parentElement?.querySelector('.password-toggle i');
+        const icon = input.parentElement?.querySelector('.password-toggle i');
         if (input.type === 'password') {
             input.type = 'text';
-            if (button) button.className = 'fas fa-eye-slash';
+            if (icon) icon.className = 'fas fa-eye-slash';
         } else {
             input.type = 'password';
-            if (button) button.className = 'fas fa-eye';
+            if (icon) icon.className = 'fas fa-eye';
         }
     };
     
-    // Check password strength
+    // === PASSWORD STRENGTH ===
     window.checkPasswordStrength = function(password) {
         if (!password) {
             return { score: 0, level: 'Chưa nhập', color: '#ea4335', width: '0%' };
@@ -34,8 +34,8 @@
         const levels = ['Rất yếu', 'Yếu', 'Trung bình', 'Khá', 'Mạnh', 'Rất mạnh'];
         const colors = ['#ea4335', '#ea4335', '#fbbc04', '#ff6d00', '#4285f4', '#34a853'];
         const widths = ['0%', '20%', '40%', '60%', '80%', '100%'];
-        
         const index = Math.min(score, 5);
+        
         return {
             score: score,
             level: levels[index],
@@ -44,7 +44,7 @@
         };
     };
     
-    // Show error
+    // === ERROR HANDLING ===
     window.showError = function(id, message) {
         const element = document.getElementById(id);
         if (element) {
@@ -54,7 +54,6 @@
         }
     };
     
-    // Clear error
     window.clearError = function(id) {
         const element = document.getElementById(id);
         if (element) {
@@ -63,7 +62,6 @@
         }
     };
     
-    // Clear all errors in a form
     window.clearAllErrors = function(form) {
         form.querySelectorAll('.form-error').forEach(el => {
             el.textContent = '';
@@ -71,18 +69,21 @@
         });
     };
     
-    // Validate email
+    // === VALIDATION ===
     window.validateEmail = function(email) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     };
     
-    // Validate MSSV
     window.validateMSSV = function(mssv) {
         return /^CDK\d{5}$/.test(mssv);
     };
     
-    // Setup password strength for register form
-    function setupPasswordStrength() {
+    // === REGISTER FORM ===
+    function setupRegisterForm() {
+        const form = document.getElementById('register-form');
+        if (!form) return;
+        
+        // Password strength
         const passwordInput = document.getElementById('register-password');
         const strengthBar = document.querySelector('.strength-bar');
         const strengthText = document.querySelector('.strength-text');
@@ -96,12 +97,6 @@
                 strengthText.style.color = result.color;
             });
         }
-    }
-    
-    // Setup register form
-    function setupRegisterForm() {
-        const form = document.getElementById('register-form');
-        if (!form) return;
         
         // Real-time validation
         const inputs = form.querySelectorAll('input, select');
@@ -163,7 +158,7 @@
                         error = 'Mật khẩu quá yếu';
                     }
                     break;
-                case 'register-confirm-password':
+                case 'register-confirm':
                     const password = document.getElementById('register-password');
                     if (value !== password.value) {
                         isValid = false;
@@ -196,7 +191,7 @@
             const department = document.getElementById('register-department');
             const major = document.getElementById('register-major');
             const password = document.getElementById('register-password');
-            const confirm = document.getElementById('register-confirm-password');
+            const confirm = document.getElementById('register-confirm');
             const terms = document.getElementById('register-terms');
             
             let isValid = true;
@@ -216,21 +211,21 @@
             }
             
             if (isValid) {
-                // Check if MSSV already exists
-                const users = storage.get('users') || [];
+                const users = dataService.getUsers();
+                
+                // Check duplicate
                 if (users.find(u => u.mssv === mssv.value.trim())) {
                     showError('mssv-error', 'MSSV đã được đăng ký');
                     return;
                 }
-                
                 if (users.find(u => u.email === email.value.trim())) {
                     showError('email-error', 'Email đã được đăng ký');
                     return;
                 }
                 
-                // Save user data
+                // Create user
                 const userData = {
-                    id: 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    id: 'user_' + generateId(),
                     fullName: fullname.value.trim(),
                     mssv: mssv.value.trim(),
                     email: email.value.trim(),
@@ -253,22 +248,18 @@
                 
                 showNotification('Đăng ký thành công! Chào mừng bạn đến với KGC LearningHub', 'success');
                 setTimeout(() => {
-                    if (window.router) {
-                        window.router.navigate('/');
-                    } else {
-                        window.location.href = '/';
-                    }
+                    window.router?.navigate('/');
                 }, 1500);
             }
         });
     }
     
-    // Setup login form
+    // === LOGIN FORM ===
     function setupLoginForm() {
         const form = document.getElementById('login-form');
         if (!form) return;
         
-        // Check remember me
+        // Remember me
         const rememberData = storage.get('remember');
         if (rememberData && rememberData.identifier) {
             const identifierInput = document.getElementById('login-identifier');
@@ -291,14 +282,13 @@
                 showError('identifier-error', 'Vui lòng nhập MSSV hoặc Email');
                 isValid = false;
             }
-            
             if (!password.value.trim()) {
                 showError('password-error', 'Vui lòng nhập mật khẩu');
                 isValid = false;
             }
             
             if (isValid) {
-                const users = storage.get('users') || [];
+                const users = dataService.getUsers();
                 const user = users.find(u => 
                     (u.mssv === identifier.value.trim() || u.email === identifier.value.trim()) &&
                     u.password === password.value
@@ -319,11 +309,7 @@
                     
                     showNotification('Đăng nhập thành công!', 'success');
                     setTimeout(() => {
-                        if (window.router) {
-                            window.router.navigate('/');
-                        } else {
-                            window.location.href = '/';
-                        }
+                        window.router?.navigate('/');
                     }, 1000);
                 } else {
                     showError('password-error', 'Thông tin đăng nhập không chính xác');
@@ -332,16 +318,16 @@
         });
     }
     
-    // Setup forgot password form
+    // === FORGOT PASSWORD FORM ===
     function setupForgotPasswordForm() {
-        const form = document.getElementById('forgot-password-form');
+        const form = document.getElementById('forgot-form');
         if (!form) return;
         
         form.addEventListener('submit', function(e) {
             e.preventDefault();
             
             const email = document.getElementById('forgot-email');
-            const errorEl = document.getElementById('email-error');
+            const errorEl = document.getElementById('forgot-error');
             
             if (!email.value.trim() || !window.validateEmail(email.value.trim())) {
                 if (errorEl) {
@@ -356,12 +342,12 @@
                 errorEl.style.display = 'none';
             }
             
-            const users = storage.get('users') || [];
+            const users = dataService.getUsers();
             const user = users.find(u => u.email === email.value.trim());
             
             if (user) {
                 // Generate reset token
-                const resetToken = 'reset_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                const resetToken = 'reset_' + generateId();
                 storage.set('reset_token_' + resetToken, {
                     email: email.value.trim(),
                     userId: user.id,
@@ -370,11 +356,7 @@
                 
                 showNotification('Hướng dẫn đặt lại mật khẩu đã được gửi đến email của bạn', 'success');
                 setTimeout(() => {
-                    if (window.router) {
-                        window.router.navigate('/login');
-                    } else {
-                        window.location.href = '/login';
-                    }
+                    window.router?.navigate('/login');
                 }, 3000);
             } else {
                 showNotification('Email không tồn tại trong hệ thống', 'error');
@@ -382,11 +364,20 @@
         });
     }
     
-    // Initialize
-    document.addEventListener('DOMContentLoaded', function() {
-        setupPasswordStrength();
+    // === INITIALIZE ===
+    function initAuth() {
         setupRegisterForm();
         setupLoginForm();
         setupForgotPasswordForm();
-    });
+    }
+    
+    // Auto init when DOM ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAuth);
+    } else {
+        initAuth();
+    }
+    
+    // Export for component use
+    window.initAuth = initAuth;
 })();

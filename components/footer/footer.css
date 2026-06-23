@@ -1,4 +1,5 @@
 /* components/footer/footer.css */
+
 .footer {
     background: var(--bg-primary);
     border-top: 1px solid var(--bg-tertiary);
@@ -19,33 +20,25 @@
     font-size: var(--font-size-lg);
     font-weight: 700;
 }
-
 .footer-col p {
     color: var(--text-secondary);
     line-height: 1.8;
     font-size: var(--font-size-sm);
 }
-
 .footer-col ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
-
 .footer-col ul li {
     margin-bottom: var(--spacing-xs);
 }
-
 .footer-col ul li a {
     color: var(--text-secondary);
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color var(--transition-fast);
     font-size: var(--font-size-sm);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
 }
-
 .footer-col ul li a:hover {
     color: var(--primary-color);
 }
@@ -55,7 +48,6 @@
     gap: var(--spacing-sm);
     margin-top: var(--spacing-md);
 }
-
 .social-links a {
     display: flex;
     align-items: center;
@@ -66,16 +58,14 @@
     background: var(--bg-tertiary);
     color: var(--text-secondary);
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: all var(--transition-normal);
 }
-
 .social-links a:hover {
     background: var(--primary-color);
     color: white;
     transform: translateY(-3px);
     box-shadow: var(--shadow-md);
 }
-
 .social-links a i {
     font-size: 18px;
 }
@@ -87,12 +77,11 @@
     color: var(--text-secondary);
     font-size: var(--font-size-sm);
 }
-
 .footer-bottom p {
     margin: 0;
 }
 
-/* Responsive */
+/* === RESPONSIVE === */
 @media (max-width: 1024px) {
     .footer-grid {
         grid-template-columns: 1fr 1fr;
@@ -104,12 +93,10 @@
     .footer {
         padding: var(--spacing-xl) 0 var(--spacing-md);
     }
-    
     .footer-grid {
         grid-template-columns: 1fr 1fr;
         gap: var(--spacing-lg);
     }
-    
     .footer-col:first-child {
         grid-column: 1 / -1;
     }
@@ -120,11 +107,9 @@
         grid-template-columns: 1fr;
         gap: var(--spacing-md);
     }
-    
     .footer-col:first-child {
         grid-column: auto;
     }
-    
     .social-links {
         justify-content: center;
     }

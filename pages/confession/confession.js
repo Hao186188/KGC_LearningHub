@@ -1,4 +1,4 @@
-// pages/confession/confession.js
+// pages/confession/confession.js - Hoàn chỉnh
 (function() {
     'use strict';
     
@@ -29,41 +29,49 @@
         const paginated = filtered.slice(start, end);
         
         const grid = document.getElementById('confession-list');
+        if (!grid) return;
         
         if (paginated.length === 0) {
             grid.innerHTML = `
-                <div class="empty-state" style="grid-column: 1 / -1; text-align: center; padding: 60px 0;">
-                    <i class="fas fa-heart" style="font-size: 48px; color: var(--text-secondary); opacity: 0.3;"></i>
-                    <h3 style="margin: 16px 0 8px;">Chưa có confession</h3>
-                    <p style="color: var(--text-secondary);">Hãy là người đầu tiên chia sẻ tâm sự!</p>
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <i class="fas fa-heart"></i>
+                    <h3>Chưa có confession</h3>
+                    <p>Hãy là người đầu tiên chia sẻ tâm sự!</p>
                 </div>
             `;
             document.getElementById('confession-pagination').innerHTML = '';
             return;
         }
         
-        grid.innerHTML = paginated.map(confession => `
-            <div class="confession-card">
-                <div class="confession-header-card">
-                    <span class="confession-category-badge">${confession.category}</span>
-                    <span class="confession-anonymous">
-                        <i class="fas fa-user-secret"></i> Ẩn danh
-                    </span>
-                </div>
-                <p class="confession-content">${confession.content}</p>
-                <div class="confession-footer">
-                    <div class="confession-actions">
-                        <button onclick="likeConfession('${confession.id}')" class="${confession.isLiked ? 'liked' : ''}">
-                            <i class="fas fa-heart"></i> ${confession.likes}
-                        </button>
-                        <button onclick="commentConfession('${confession.id}')">
-                            <i class="fas fa-comment"></i> ${confession.comments}
-                        </button>
+        grid.innerHTML = paginated.map(confession => {
+            // Sử dụng formatDate từ window
+            const dateStr = typeof window.formatDate === 'function' 
+                ? window.formatDate(confession.createdAt) 
+                : confession.createdAt || 'N/A';
+            
+            return `
+                <div class="confession-card">
+                    <div class="confession-header-card">
+                        <span class="confession-category-badge">${confession.category || 'Khác'}</span>
+                        <span class="confession-anonymous">
+                            <i class="fas fa-user-secret"></i> Ẩn danh
+                        </span>
                     </div>
-                    <span class="confession-time"><i class="fas fa-clock"></i> ${formatDate(confession.createdAt)}</span>
+                    <p class="confession-content">${confession.content || 'Nội dung trống'}</p>
+                    <div class="confession-footer">
+                        <div class="confession-actions">
+                            <button onclick="likeConfession('${confession.id}')" class="${confession.isLiked ? 'liked' : ''}">
+                                <i class="fas fa-heart"></i> ${confession.likes || 0}
+                            </button>
+                            <button onclick="commentConfession('${confession.id}')">
+                                <i class="fas fa-comment"></i> ${confession.comments || 0}
+                            </button>
+                        </div>
+                        <span class="confession-time"><i class="fas fa-clock"></i> ${dateStr}</span>
+                    </div>
                 </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
         
         updatePagination(filtered.length, page);
     }
@@ -73,11 +81,11 @@
         const contents = [
             'Mình cảm thấy áp lực quá với kỳ thi sắp tới. Không biết có ai giống mình không?',
             'Mình thích một bạn trong lớp nhưng không dám nói. Có ai cho mình lời khuyên không?',
-            'Thực sự mình đang rất mệt mỏi với việc đi làm thêm và học hành. Không biết có ai có kinh nghiệm gì không?',
+            'Thực sự mình đang rất mệt mỏi với việc đi làm thêm và học hành.',
             'Mình vừa chia tay người yêu sau 2 năm bên nhau. Cảm thấy trống trải quá!',
             'Có ai đã từng thất bại trong kỳ thi và đứng dậy không? Mình đang rất cần động lực.',
-            'Mình muốn học thêm một ngôn ngữ mới nhưng không biết bắt đầu từ đâu. Gợi ý giúp mình với!',
-            'Mình cảm thấy mình không đủ giỏi so với các bạn trong lớp. Phải làm sao để cải thiện?'
+            'Mình muốn học thêm một ngôn ngữ mới nhưng không biết bắt đầu từ đâu.',
+            'Mình cảm thấy mình không đủ giỏi so với các bạn trong lớp.'
         ];
         
         return contents.map((c, i) => ({
@@ -107,6 +115,7 @@
     function updatePagination(total, currentPage) {
         const totalPages = Math.ceil(total / perPage);
         const pagination = document.getElementById('confession-pagination');
+        if (!pagination) return;
         
         if (totalPages <= 1) {
             pagination.innerHTML = '';
@@ -114,13 +123,10 @@
         }
         
         let html = `<button class="btn btn-sm btn-outline" onclick="changeConfessionPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
-        
         for (let i = 1; i <= totalPages; i++) {
             html += `<button class="btn btn-sm ${i === currentPage ? 'btn-primary' : 'btn-outline'}" onclick="changeConfessionPage(${i})">${i}</button>`;
         }
-        
         html += `<button class="btn btn-sm btn-outline" onclick="changeConfessionPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
-        
         pagination.innerHTML = html;
     }
     

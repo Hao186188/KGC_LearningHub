@@ -1,9 +1,15 @@
-<!-- components/sidebar/sidebar.html -->
-<aside class="sidebar">
+<!-- components/sidebar/sidebar.html - Hoàn chỉnh -->
+<aside class="sidebar" id="main-sidebar">
+    <!-- Collapse/Expand button -->
+    <button class="sidebar-collapse-toggle" id="sidebar-collapse-toggle" aria-label="Thu gọn sidebar">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    
     <div class="sidebar-header">
         <div class="user-profile">
             <div class="user-avatar">
-                <img src="assets/images/avatars/default.png" alt="Avatar" id="sidebar-avatar">
+                <img src="assets/images/avatars/default.png" alt="Avatar" id="sidebar-avatar" 
+                onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-user-circle\' style=\'font-size:48px;color:var(--text-secondary);\'></i>'">
                 <span class="online-status"></span>
             </div>
             <div class="user-info">
@@ -16,84 +22,91 @@
     <nav class="sidebar-nav">
         <ul>
             <li>
-                <a href="/" data-route="/" class="active">
+                <a href="/" data-route="/" class="active" data-tooltip="Trang chủ">
                     <i class="fas fa-home"></i>
                     <span>Trang chủ</span>
                 </a>
             </li>
             <li>
-                <a href="/learning" data-route="/learning">
+                <a href="/learning" data-route="/learning" data-tooltip="Học tập">
                     <i class="fas fa-book"></i>
                     <span>Học tập</span>
                 </a>
             </li>
             <li>
-                <a href="/knowledge" data-route="/knowledge">
+                <a href="/knowledge" data-route="/knowledge" data-tooltip="Kiến thức">
                     <i class="fas fa-lightbulb"></i>
                     <span>Kiến thức</span>
                 </a>
             </li>
             <li>
-                <a href="/forum" data-route="/forum">
+                <a href="/forum" data-route="/forum" data-tooltip="Diễn đàn">
                     <i class="fas fa-comments"></i>
                     <span>Diễn đàn</span>
                 </a>
             </li>
             <li>
-                <a href="/qa" data-route="/qa">
+                <a href="/qa" data-route="/qa" data-tooltip="Hỏi đáp">
                     <i class="fas fa-question-circle"></i>
                     <span>Hỏi đáp</span>
                 </a>
             </li>
             <li>
-                <a href="/confession" data-route="/confession">
+                <a href="/confession" data-route="/confession" data-tooltip="Confession">
                     <i class="fas fa-heart"></i>
                     <span>Confession</span>
                 </a>
             </li>
             <li class="divider"></li>
             <li>
-                <a href="/library" data-route="/library">
+                <a href="/library" data-route="/library" data-tooltip="Thư viện">
                     <i class="fas fa-video"></i>
                     <span>Thư viện</span>
                 </a>
             </li>
             <li>
-                <a href="/internship" data-route="/internship">
+                <a href="/internship" data-route="/internship" data-tooltip="Thực tập">
                     <i class="fas fa-briefcase"></i>
                     <span>Việc làm & Thực tập</span>
                 </a>
             </li>
             <li>
-                <a href="/events" data-route="/events">
+                <a href="/events" data-route="/events" data-tooltip="Sự kiện">
                     <i class="fas fa-calendar-alt"></i>
                     <span>Sự kiện</span>
                 </a>
             </li>
             <li>
-                <a href="/clubs" data-route="/clubs">
+                <a href="/clubs" data-route="/clubs" data-tooltip="Câu lạc bộ">
                     <i class="fas fa-users"></i>
                     <span>Câu lạc bộ</span>
                 </a>
             </li>
             <li class="divider"></li>
             <li>
-                <a href="/ranking" data-route="/ranking">
+                <a href="/ranking" data-route="/ranking" data-tooltip="Bảng xếp hạng">
                     <i class="fas fa-trophy"></i>
                     <span>Bảng xếp hạng</span>
                 </a>
             </li>
             <li>
-                <a href="/profile" data-route="/profile">
+                <a href="/profile" data-route="/profile" data-tooltip="Hồ sơ">
                     <i class="fas fa-user"></i>
                     <span>Hồ sơ cá nhân</span>
                 </a>
             </li>
             <li>
-                <a href="/notifications" data-route="/notifications">
+                <a href="/notifications" data-route="/notifications" data-tooltip="Thông báo">
                     <i class="fas fa-bell"></i>
                     <span>Thông báo</span>
-                    <span class="badge notification-badge" id="notification-count">0</span>
+                    <span class="badge notification-badge" id="sidebar-noti-count">0</span>
+                </a>
+            </li>
+            <li class="divider"></li>
+            <li>
+                <a href="/admin" data-route="/admin" id="sidebar-admin-link" style="display:none;" data-tooltip="Quản trị">
+                    <i class="fas fa-cog"></i>
+                    <span>Quản trị</span>
                 </a>
             </li>
         </ul>
@@ -106,3 +119,11 @@
         </button>
     </div>
 </aside>
+
+<!-- Mobile overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- Mobile toggle button -->
+<button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+    <i class="fas fa-bars"></i>
+</button>

@@ -1,4 +1,4 @@
-/* components/card/card.css */
+/* components/card/card.css - Hoàn chỉnh */
 .card-component {
     background: var(--bg-primary);
     border-radius: var(--radius-md);
@@ -40,15 +40,12 @@
 .card-component.card-primary {
     border-top: 4px solid var(--primary-color);
 }
-
 .card-component.card-success {
     border-top: 4px solid var(--success);
 }
-
 .card-component.card-warning {
     border-top: 4px solid var(--warning);
 }
-
 .card-component.card-danger {
     border-top: 4px solid var(--danger);
 }
@@ -65,7 +62,6 @@
     cursor: pointer;
     transition: all 0.3s ease;
 }
-
 .card-component.card-hover:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-xl);
@@ -78,7 +74,6 @@
         gap: var(--spacing-sm);
         align-items: flex-start;
     }
-    
     .card-component .card-actions {
         width: 100%;
         display: flex;

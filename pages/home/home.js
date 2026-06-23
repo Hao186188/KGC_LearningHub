@@ -1,18 +1,15 @@
-// pages/home/home.js - Sửa hoàn chỉnh
+// pages/home/home.js - Hoàn chỉnh
 (function() {
     'use strict';
     
     let isInitialized = false;
     
     async function initHome() {
-        // Prevent multiple initialization
         if (isInitialized) {
-            // Re-load data if already initialized
             await reloadData();
             return;
         }
         isInitialized = true;
-        
         try {
             await loadAllData();
         } catch (error) {
@@ -30,7 +27,6 @@
     }
     
     async function reloadData() {
-        // Only reload dynamic content, keep structure
         await loadStats();
         await loadMaterials();
         await loadArticles();
@@ -39,9 +35,9 @@
     }
     
     async function loadStats() {
-        const users = storage.get('users') || [];
-        const materials = storage.get('materials') || [];
-        const articles = storage.get('articles') || [];
+        const users = dataService.getUsers();
+        const materials = dataService.getMaterials();
+        const articles = dataService.getArticles();
         
         const stats = [
             { icon: 'fa-book', label: 'Tài liệu', value: materials.length, color: '#1a73e8' },
@@ -54,10 +50,8 @@
         if (!grid) return;
         
         grid.innerHTML = stats.map(stat => `
-            <div class="stat-card hover-lift" style="border-left: 4px solid ${stat.color}">
-                <div class="stat-icon" style="color: ${stat.color}">
-                    <i class="fas ${stat.icon}"></i>
-                </div>
+            <div class="stat-card" style="border-left: 4px solid ${stat.color}">
+                <div class="stat-icon" style="color: ${stat.color}"><i class="fas ${stat.icon}"></i></div>
                 <div class="stat-info">
                     <span class="stat-value" data-count="${stat.value}">0</span>
                     <span class="stat-label">${stat.label}</span>
@@ -65,17 +59,13 @@
             </div>
         `).join('');
         
-        // Animate numbers
         document.querySelectorAll('.stat-value').forEach(el => {
             const target = parseInt(el.dataset.count) || 0;
             let current = 0;
-            const increment = Math.max(1, Math.ceil(target / 50));
+            const increment = Math.max(1, Math.ceil(target / 40));
             const interval = setInterval(() => {
                 current += increment;
-                if (current >= target) {
-                    current = target;
-                    clearInterval(interval);
-                }
+                if (current >= target) { current = target; clearInterval(interval); }
                 el.textContent = current.toLocaleString();
             }, 30);
         });
@@ -95,7 +85,7 @@
         if (!grid) return;
         
         grid.innerHTML = categories.map(cat => `
-            <a href="/learning?category=${encodeURIComponent(cat.label)}" class="category-card hover-scale" data-route="/learning">
+            <a href="/learning" data-route="/learning" class="category-card">
                 <div class="category-icon" style="background: ${cat.color}20; color: ${cat.color}">
                     <i class="fas ${cat.icon}"></i>
                 </div>
@@ -105,8 +95,7 @@
     }
     
     async function loadMaterials() {
-        const materials = storage.get('materials') || [];
-        const latest = materials
+        const materials = dataService.getMaterials()
             .filter(m => m.status === 'approved')
             .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
             .slice(0, 4);
@@ -114,41 +103,30 @@
         const grid = document.getElementById('materials-grid');
         if (!grid) return;
         
-        if (latest.length === 0) {
-            grid.innerHTML = `
-                <div style="grid-column: 1 / -1; text-align: center; padding: 40px 0; color: var(--text-secondary);">
-                    <i class="fas fa-book" style="font-size: 32px; opacity: 0.3; display: block; margin-bottom: 12px;"></i>
-                    <p>Chưa có tài liệu nào</p>
-                    <p style="font-size: var(--font-size-sm);">Hãy là người đầu tiên chia sẻ tài liệu!</p>
-                </div>
-            `;
+        if (materials.length === 0) {
+            grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-book"></i><p>Chưa có tài liệu nào</p></div>`;
             return;
         }
         
-        grid.innerHTML = latest.map(material => {
-            const fileExt = getFileExtension(material.fileUrl || '');
-            const icon = getFileIcon(fileExt);
-            return `
-                <div class="material-card hover-lift" onclick="window.router?.navigate('/learning/material/${material.id}')">
-                    <div class="material-header">
-                        <i class="fas ${icon}" style="color: #ea4335; font-size: 32px;"></i>
-                        <span class="badge badge-primary">${material.category || 'Khác'}</span>
-                    </div>
-                    <h3 class="material-title">${material.title || 'Không có tiêu đề'}</h3>
-                    <p class="material-author"><i class="fas fa-user"></i> ${material.author || 'Không xác định'}</p>
-                    <div class="material-footer">
-                        <span><i class="fas fa-download"></i> ${material.downloads || 0}</span>
-                        <span><i class="fas fa-star" style="color: #fbbc04;"></i> ${(material.rating || 0).toFixed(1)}</span>
-                        <a href="/learning/material/${material.id}" data-route="/learning/material/${material.id}" class="btn btn-sm btn-primary">Xem</a>
-                    </div>
+        grid.innerHTML = materials.map(m => `
+            <div class="material-card" onclick="window.router?.navigate('/learning/material/${m.id}')">
+                <div class="material-header">
+                    <i class="fas ${getFileIcon(getFileExtension(m.fileUrl))}" style="color:#ea4335;font-size:28px;"></i>
+                    <span class="badge badge-primary">${m.category || 'Khác'}</span>
                 </div>
-            `;
-        }).join('');
+                <h3 class="material-title">${m.title || 'Không có tiêu đề'}</h3>
+                <p class="material-author"><i class="fas fa-user"></i> ${m.author || 'Không xác định'}</p>
+                <div class="material-footer">
+                    <span><i class="fas fa-download"></i> ${m.downloads || 0}</span>
+                    <span><i class="fas fa-star" style="color:#fbbc04;"></i> ${(m.rating || 0).toFixed(1)}</span>
+                    <a href="/learning/material/${m.id}" data-route="/learning/material/${m.id}" class="btn btn-sm btn-primary">Xem</a>
+                </div>
+            </div>
+        `).join('');
     }
     
     async function loadArticles() {
-        const articles = storage.get('articles') || [];
-        const latest = articles
+        const articles = dataService.getArticles()
             .filter(a => a.status === 'published')
             .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
             .slice(0, 3);
@@ -156,35 +134,34 @@
         const grid = document.getElementById('articles-grid');
         if (!grid) return;
         
-        if (latest.length === 0) {
-            grid.innerHTML = `
-                <div style="grid-column: 1 / -1; text-align: center; padding: 40px 0; color: var(--text-secondary);">
-                    <i class="fas fa-pen" style="font-size: 32px; opacity: 0.3; display: block; margin-bottom: 12px;"></i>
-                    <p>Chưa có bài viết nào</p>
-                    <p style="font-size: var(--font-size-sm);">Hãy là người đầu tiên chia sẻ kiến thức!</p>
-                </div>
-            `;
+        if (articles.length === 0) {
+            grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-pen"></i><p>Chưa có bài viết nào</p></div>`;
             return;
         }
         
-        grid.innerHTML = latest.map(article => `
-            <div class="article-card hover-lift" onclick="window.router?.navigate('/knowledge/article/${article.id}')">
-                <div class="article-meta">
-                    <span><i class="fas fa-user"></i> ${article.author || 'Không xác định'}</span>
-                    <span><i class="fas fa-clock"></i> ${formatDate(article.createdAt)}</span>
+        grid.innerHTML = articles.map(a => {
+            const dateStr = typeof window.formatDate === 'function' 
+                ? window.formatDate(a.createdAt) 
+                : a.createdAt || 'N/A';
+            
+            return `
+                <div class="article-card" onclick="window.router?.navigate('/knowledge/article/${a.id}')">
+                    <div class="article-meta">
+                        <span><i class="fas fa-user"></i> ${a.author || 'Không xác định'}</span>
+                        <span><i class="fas fa-clock"></i> ${dateStr}</span>
+                    </div>
+                    <h3 class="article-title">${a.title || 'Không có tiêu đề'}</h3>
+                    <div class="article-footer">
+                        <span><i class="fas fa-eye"></i> ${a.views || 0} lượt xem</span>
+                        <a href="/knowledge/article/${a.id}" data-route="/knowledge/article/${a.id}" class="btn btn-sm btn-outline">Đọc tiếp</a>
+                    </div>
                 </div>
-                <h3 class="article-title">${article.title || 'Không có tiêu đề'}</h3>
-                <div class="article-footer">
-                    <span><i class="fas fa-eye"></i> ${article.views || 0} lượt xem</span>
-                    <a href="/knowledge/article/${article.id}" data-route="/knowledge/article/${article.id}" class="btn btn-sm btn-outline">Đọc tiếp</a>
-                </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
     }
     
     async function loadConfessions() {
-        const confessions = storage.get('confessions') || [];
-        const latest = confessions
+        const confessions = dataService.getConfessions()
             .filter(c => c.status === 'approved')
             .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
             .slice(0, 3);
@@ -192,35 +169,34 @@
         const grid = document.getElementById('confessions-grid');
         if (!grid) return;
         
-        if (latest.length === 0) {
-            grid.innerHTML = `
-                <div style="grid-column: 1 / -1; text-align: center; padding: 40px 0; color: var(--text-secondary);">
-                    <i class="fas fa-heart" style="font-size: 32px; opacity: 0.3; display: block; margin-bottom: 12px;"></i>
-                    <p>Chưa có confession nào</p>
-                    <p style="font-size: var(--font-size-sm);">Hãy là người đầu tiên chia sẻ tâm sự!</p>
-                </div>
-            `;
+        if (confessions.length === 0) {
+            grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-heart"></i><p>Chưa có confession nào</p></div>`;
             return;
         }
         
-        grid.innerHTML = latest.map(confession => `
-            <div class="confession-card hover-lift">
-                <div class="confession-content">
-                    <i class="fas fa-quote-left" style="color: var(--primary-color); opacity: 0.3; font-size: 20px; display: block; margin-bottom: 8px;"></i>
-                    <p>${confession.content || 'Nội dung trống'}</p>
+        grid.innerHTML = confessions.map(c => {
+            const dateStr = typeof window.formatDate === 'function' 
+                ? window.formatDate(c.createdAt) 
+                : c.createdAt || 'N/A';
+            
+            return `
+                <div class="confession-card">
+                    <div class="confession-content">
+                        <i class="fas fa-quote-left" style="color:var(--primary-color);opacity:0.3;font-size:20px;"></i>
+                        <p>${c.content || 'Nội dung trống'}</p>
+                    </div>
+                    <div class="confession-footer">
+                        <span><i class="fas fa-heart" style="color:#ea4335;"></i> ${c.likes || 0}</span>
+                        <span><i class="fas fa-comment"></i> ${c.comments || 0}</span>
+                        <span><i class="fas fa-clock"></i> ${dateStr}</span>
+                    </div>
                 </div>
-                <div class="confession-footer">
-                    <span><i class="fas fa-heart" style="color: #ea4335;"></i> ${confession.likes || 0}</span>
-                    <span><i class="fas fa-comment"></i> ${confession.comments || 0}</span>
-                    <span><i class="fas fa-clock"></i> ${formatDate(confession.createdAt)}</span>
-                </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
     }
     
     async function loadEvents() {
-        const events = storage.get('events') || [];
-        const upcoming = events
+        const events = dataService.getEvents()
             .filter(e => e.status === 'upcoming' || e.status === 'ongoing')
             .sort((a, b) => new Date(a.startTime) - new Date(b.startTime))
             .slice(0, 3);
@@ -228,32 +204,26 @@
         const grid = document.getElementById('events-grid');
         if (!grid) return;
         
-        if (upcoming.length === 0) {
-            grid.innerHTML = `
-                <div style="grid-column: 1 / -1; text-align: center; padding: 40px 0; color: var(--text-secondary);">
-                    <i class="fas fa-calendar" style="font-size: 32px; opacity: 0.3; display: block; margin-bottom: 12px;"></i>
-                    <p>Chưa có sự kiện sắp diễn ra</p>
-                </div>
-            `;
+        if (events.length === 0) {
+            grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-calendar"></i><p>Chưa có sự kiện sắp diễn ra</p></div>`;
             return;
         }
         
-        grid.innerHTML = upcoming.map(event => `
-            <div class="event-card hover-lift" onclick="window.router?.navigate('/events/${event.id}')">
-                <div class="event-image" style="background: linear-gradient(135deg, ${event.color || '#1a73e8'} 0%, ${event.color || '#1a73e8'}dd 100%);">
-                    <i class="fas ${event.icon || 'fa-calendar-alt'}"></i>
+        grid.innerHTML = events.map(e => `
+            <div class="event-card" onclick="window.router?.navigate('/events/${e.id}')">
+                <div class="event-image" style="background:linear-gradient(135deg,${e.color||'#1a73e8'} 0%,${e.color||'#1a73e8'}dd 100%);">
+                    <i class="fas ${e.icon || 'fa-calendar-alt'}"></i>
                 </div>
-                <h3 class="event-title">${event.title || 'Không có tiêu đề'}</h3>
+                <h3 class="event-title">${e.title || 'Không có tiêu đề'}</h3>
                 <div class="event-meta">
-                    <span><i class="fas fa-calendar-alt"></i> ${new Date(event.startTime).toLocaleDateString('vi-VN')}</span>
-                    <span><i class="fas fa-map-marker-alt"></i> ${event.location || 'Chưa xác định'}</span>
-                    <span><i class="fas fa-users"></i> ${event.registered || 0}/${event.maxParticipants || 0} người</span>
+                    <span><i class="fas fa-calendar-alt"></i> ${new Date(e.startTime).toLocaleDateString('vi-VN')}</span>
+                    <span><i class="fas fa-map-marker-alt"></i> ${e.location || 'Chưa xác định'}</span>
+                    <span><i class="fas fa-users"></i> ${e.registered || 0}/${e.maxParticipants || 0} người</span>
                 </div>
-                <a href="/events/${event.id}" data-route="/events/${event.id}" class="btn btn-sm btn-primary">Chi tiết</a>
+                <a href="/events/${e.id}" data-route="/events/${e.id}" class="btn btn-sm btn-primary">Chi tiết</a>
             </div>
         `).join('');
     }
     
-    // Override component initialization
     window.initComponent = initHome;
 })();

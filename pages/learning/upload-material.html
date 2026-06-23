@@ -1,0 +1,60 @@
+<!-- pages/learning/upload-material.html -->
+<section class="upload-material-page">
+    <div class="container">
+        <div class="upload-material-container">
+            <h1 class="section-title">📤 Upload tài liệu</h1>
+            <p class="upload-subtitle">Chia sẻ tài liệu học tập với cộng đồng sinh viên KGC</p>
+            
+            <form id="upload-form" class="upload-form card">
+                <div class="form-group">
+                    <label class="form-label">Tiêu đề *</label>
+                    <input type="text" id="upload-title" class="form-control" placeholder="Nhập tiêu đề tài liệu" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Mô tả</label>
+                    <textarea id="upload-description" class="form-control" rows="4" placeholder="Mô tả nội dung tài liệu"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Danh mục *</label>
+                    <select id="upload-category" class="form-control" required>
+                        <option value="">Chọn danh mục</option>
+                        ${CONFIG.MATERIAL_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Khoa</label>
+                    <select id="upload-department" class="form-control">
+                        <option value="">Chọn khoa</option>
+                        ${CONFIG.DEPARTMENTS.map(d => `<option value="${d.id}">${d.name}</option>`).join('')}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Tags (phân cách bằng dấu phẩy)</label>
+                    <input type="text" id="upload-tags" class="form-control" placeholder="Ví dụ: Java, Lập trình, Cơ bản">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">File *</label>
+                    <input type="file" id="upload-file" class="form-control" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar" required>
+                    <small style="color:var(--text-secondary);">Hỗ trợ: PDF, DOC, PPT, XLS, ZIP (Tối đa 50MB)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="upload-terms" required>
+                        <span>Tôi xác nhận tài liệu này không vi phạm bản quyền</span>
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> Upload</button>
+                    <button type="button" class="btn btn-outline" onclick="window.router?.navigate('/learning')">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

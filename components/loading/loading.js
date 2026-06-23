@@ -7,26 +7,24 @@
             this.options = {
                 container: options.container || document.body,
                 text: options.text || 'Đang tải...',
-                size: options.size || 'medium', // small, medium, large
+                size: options.size || 'medium',
                 inline: options.inline || false
             };
-            
             this.element = null;
             this.isVisible = false;
         }
         
         show() {
-            if (this.isVisible) return;
+            if (this.isVisible) return this;
             
             this.element = this.createElement();
             this.options.container.appendChild(this.element);
             this.isVisible = true;
-            
             return this;
         }
         
         hide() {
-            if (!this.isVisible || !this.element) return;
+            if (!this.isVisible || !this.element) return this;
             
             this.element.style.animation = 'fadeOut 0.3s ease-out';
             setTimeout(() => {
@@ -36,7 +34,6 @@
                 this.element = null;
                 this.isVisible = false;
             }, 300);
-            
             return this;
         }
         
@@ -47,9 +44,9 @@
             
             wrapper.innerHTML = `
                 <div class="loading-spinner">
-                    <div class="spinner-ring"></div>
-                    <div class="spinner-ring"></div>
-                    <div class="spinner-ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring"></div>
                 </div>
                 <p class="loading-text">${this.options.text}</p>
             `;
@@ -60,86 +57,65 @@
                 z-index: 9999;
                 background: ${this.options.inline ? 'transparent' : 'rgba(0,0,0,0.3)'};
                 backdrop-filter: ${this.options.inline ? 'none' : 'blur(4px)'};
+                animation: fadeIn 0.3s ease-out;
             `;
-            
-            wrapper.style.animation = 'fadeIn 0.3s ease-out';
             
             return wrapper;
         }
         
         setText(text) {
+            this.options.text = text;
             if (this.element) {
                 const textEl = this.element.querySelector('.loading-text');
-                if (textEl) {
-                    textEl.textContent = text;
-                }
+                if (textEl) textEl.textContent = text;
             }
-            this.options.text = text;
             return this;
         }
         
         setSize(size) {
+            this.options.size = size;
             if (this.element) {
                 this.element.className = `loading-component ${size}`;
                 if (this.options.inline) this.element.classList.add('inline');
             }
-            this.options.size = size;
             return this;
         }
     }
     
-    // Create skeleton loading
-    function createSkeleton(type = 'card', count = 1) {
+    // Skeleton loading
+    window.createSkeleton = function(type = 'card', count = 1) {
         let html = '';
-        
         for (let i = 0; i < count; i++) {
             switch (type) {
                 case 'card':
                     html += `
-                        <div class="card-component skeleton-card">
+                        <div class="card skeleton-card">
                             <div class="card-body">
-                                <div class="skeleton skeleton-title" style="width: 70%;"></div>
-                                <div class="skeleton skeleton-text" style="width: 90%;"></div>
-                                <div class="skeleton skeleton-text" style="width: 80%;"></div>
-                                <div class="skeleton skeleton-text" style="width: 60%;"></div>
+                                <div class="skeleton skeleton-title" style="width:70%;"></div>
+                                <div class="skeleton skeleton-text" style="width:90%;"></div>
+                                <div class="skeleton skeleton-text" style="width:80%;"></div>
+                                <div class="skeleton skeleton-text" style="width:60%;"></div>
                             </div>
                         </div>
                     `;
                     break;
-                    
                 case 'list':
                     html += `
-                        <div class="list-item">
+                        <div class="skeleton-item" style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bg-tertiary);">
                             <div class="skeleton skeleton-avatar"></div>
-                            <div style="flex: 1;">
-                                <div class="skeleton skeleton-text" style="width: 80%;"></div>
-                                <div class="skeleton skeleton-text" style="width: 60%;"></div>
+                            <div style="flex:1;">
+                                <div class="skeleton skeleton-text" style="width:80%;"></div>
+                                <div class="skeleton skeleton-text" style="width:60%;"></div>
                             </div>
                         </div>
                     `;
                     break;
-                    
-                case 'profile':
-                    html += `
-                        <div style="text-align: center;">
-                            <div class="skeleton skeleton-avatar" style="width: 80px; height: 80px; margin: 0 auto;"></div>
-                            <div class="skeleton skeleton-title" style="width: 60%; margin: 16px auto;"></div>
-                            <div class="skeleton skeleton-text" style="width: 40%; margin: 0 auto;"></div>
-                        </div>
-                    `;
-                    break;
-                    
                 default:
-                    html += `
-                        <div class="skeleton skeleton-text"></div>
-                    `;
+                    html += `<div class="skeleton skeleton-text" style="height:40px;"></div>`;
             }
         }
-        
         return html;
-    }
+    };
     
-    // Export
     window.Loading = Loading;
-    window.createSkeleton = createSkeleton;
 })();
